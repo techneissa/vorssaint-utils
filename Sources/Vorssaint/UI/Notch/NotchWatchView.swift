@@ -13,11 +13,11 @@ struct NotchWatchSettingsControls: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Toggle(text.title, isOn: $enabled)
+            PraxisSettingsToggle(label: text.title, isOn: $enabled)
                 .disabled(!AppFeature.notchWatch.isAvailable)
             Text(text.description).font(.caption).foregroundStyle(.secondary)
             if enabled {
-                Toggle(text.sound, isOn: $sound)
+                PraxisSettingsToggle(label: text.sound, isOn: $sound)
                 PermissionRow(kind: .screenRecording)
             }
         }

@@ -76,13 +76,13 @@ struct UninstallerView: View {
     private var commandBarToggle: some View {
         Form {
             Section {
-                Toggle(l10n.s.uninstallerCommandBarToggle, isOn: $commandBarEnabled)
+                PraxisSettingsToggle(label: l10n.s.uninstallerCommandBarToggle, isOn: $commandBarEnabled)
                 Text(l10n.s.uninstallerCommandBarCaption)
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
             Section {
-                Toggle(l10n.s.uninstallerWatchTrashToggle, isOn: $watchesTrash)
+                PraxisSettingsToggle(label: l10n.s.uninstallerWatchTrashToggle, isOn: $watchesTrash)
                     .onChange(of: watchesTrash) { _, _ in TrashAppWatcher.shared.syncWithPreferences() }
                 Text(l10n.s.uninstallerWatchTrashCaption)
                     .font(.caption)
@@ -166,8 +166,9 @@ struct UninstallerView: View {
                 }
             }
             if uninstaller.phase == .scanning {
-                Button(l10n.s.uninstallerCancel) { uninstaller.reset() }
-                    .controlSize(.large)
+                PraxisButton(l10n.s.uninstallerCancel, role: .ghost, size: .regular) {
+                    uninstaller.reset()
+                }
             }
             Spacer()
         }
@@ -402,9 +403,7 @@ struct UninstallerHomebrewFailureNote: View {
             Label(l10n.s.uninstallerHomebrewCheckFailed, systemImage: "exclamationmark.triangle.fill")
                 .foregroundStyle(.orange)
                 .fixedSize(horizontal: false, vertical: true)
-            Button(l10n.s.homebrewRefresh, action: onRetry)
-                .buttonStyle(.bordered)
-                .controlSize(.small)
+            PraxisButton(l10n.s.homebrewRefresh, icon: "arrow.clockwise", role: .secondary, size: .mini, action: onRetry)
         }
         .font(.caption)
         .frame(maxWidth: .infinity, alignment: .leading)

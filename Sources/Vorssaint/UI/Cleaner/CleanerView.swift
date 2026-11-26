@@ -258,9 +258,9 @@ struct CleanerView: View {
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: 380)
-            Button(l10n.s.cleanerScan) { cleaner.scan(attended: true) }
-                .controlSize(.large)
-                .buttonStyle(.borderedProminent)
+            PraxisButton(l10n.s.cleanerScan, icon: "sparkle", role: .primary, size: .regular) {
+                cleaner.scan(attended: true)
+            }
             scheduleCard
             screenshotsCard
             if !compact, !whatsAppEnabled { whatsAppOptInCard }
@@ -753,8 +753,9 @@ struct CleanerView: View {
                 Text(detail).font(.caption).foregroundStyle(.tertiary)
             }
             if cleaner.phase == .scanning {
-                Button(l10n.s.uninstallerCancel) { cleaner.reset() }
-                    .controlSize(compact ? .small : .large)
+                PraxisButton(l10n.s.uninstallerCancel, role: .ghost, size: compact ? .small : .regular) {
+                    cleaner.reset()
+                }
             }
             Spacer(minLength: compact ? 24 : 0)
         }
@@ -906,13 +907,12 @@ struct CleanerView: View {
                 .font(.system(size: 12))
                 .foregroundStyle(.secondary)
             Spacer()
-            Button(l10n.s.uninstallerCancel) { cleaner.reset() }
-            Button(String(format: l10n.s.cleanerCleanSizeFormat,
-                          Self.byteString(cleaner.selectedSize))) {
+            PraxisButton(l10n.s.uninstallerCancel, role: .ghost, size: .regular) { cleaner.reset() }
+            PraxisButton(String(format: l10n.s.cleanerCleanSizeFormat,
+                                Self.byteString(cleaner.selectedSize)),
+                         icon: "sparkle", role: .primary, size: .regular) {
                 cleaner.cleanSelected(escalate: true)
             }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
             .disabled(cleaner.selectedCount == 0)
         }
         .padding(compact ? 12 : 16)

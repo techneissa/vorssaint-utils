@@ -87,8 +87,8 @@ private struct NotchDownloadsSetupView: View {
         if offersSwitchOnly {
             EmptyView()
         } else if !enabled {
-            Toggle(text.downloadsTitle, isOn: $enabled)
-                .toggleStyle(.switch)
+            TextToggleButton(title: text.downloadsTitle, isOn: $enabled, compact: false)
+                .accessibilityAddTraits(enabled ? .isSelected : [])
                 .onChange(of: enabled) { NotchService.shared.syncWithPreferences() }
         } else {
             chooseActions

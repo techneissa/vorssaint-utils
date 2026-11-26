@@ -318,8 +318,8 @@ private struct NotchWatchSetupView: View {
     @ViewBuilder private var actions: some View {
         if !enabled {
             if AppFeature.notchWatch.isAvailable {
-                Toggle(text.title, isOn: $enabled)
-                    .toggleStyle(.switch)
+                TextToggleButton(title: text.title, isOn: $enabled, compact: false)
+                    .accessibilityAddTraits(enabled ? .isSelected : [])
                     .onChange(of: enabled) { NotchService.shared.syncWithPreferences() }
             }
         } else if !permissions.screenRecording {

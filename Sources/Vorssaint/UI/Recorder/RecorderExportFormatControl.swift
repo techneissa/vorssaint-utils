@@ -143,8 +143,8 @@ struct RecorderExportSizeControl: View {
                 .foregroundStyle(.secondary)
                 HStack {
                     Spacer()
-                    Button(strings.cancelButton, role: .cancel) { showsCustom = false }
-                    Button(FeatureStrings.screenshot(l10n.language).done) {
+                    PraxisButton(strings.cancelButton, role: .ghost, size: .small) { showsCustom = false }
+                    PraxisButton(FeatureStrings.screenshot(l10n.language).done, role: .primary, size: .small) {
                         model.setGIFScalePercent(Int(draftPercent))
                         showsCustom = false
                     }
@@ -186,15 +186,14 @@ struct RecorderGIFFrameRateControl: View {
                 Text(strings.frameRate).font(.headline)
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 3), spacing: 8) {
                     ForEach([8, 12, 15, 24, 30, 50], id: \.self) { rate in
-                        Button {
-                            draftRate = Double(rate)
-                        } label: {
-                            Text("\(rate) FPS")
-                                .fontWeight(Int(draftRate) == rate ? .bold : .regular)
-                                .frame(maxWidth: .infinity)
-                        }
-                        .buttonStyle(.bordered)
-                        .tint(Int(draftRate) == rate ? .accentColor : .secondary)
+                        TextToggleButton(
+                            title: "\(rate) FPS",
+                            isOn: Binding(get: { Int(draftRate) == rate },
+                                          set: { _ in draftRate = Double(rate) }),
+                            compact: true,
+                            fillsWidth: true,
+                            accent: .accentColor
+                        )
                         .accessibilityAddTraits(Int(draftRate) == rate ? .isSelected : [])
                     }
                 }
@@ -211,10 +210,10 @@ struct RecorderGIFFrameRateControl: View {
                 .foregroundStyle(.secondary)
                 HStack {
                     Spacer()
-                    Button(FeatureStrings.recorder(l10n.language).cancelButton, role: .cancel) {
+                    PraxisButton(FeatureStrings.recorder(l10n.language).cancelButton, role: .ghost, size: .small) {
                         isPresented = false
                     }
-                    Button(FeatureStrings.screenshot(l10n.language).done) {
+                    PraxisButton(FeatureStrings.screenshot(l10n.language).done, role: .primary, size: .small) {
                         model.setGIFFrameRate(Int(draftRate))
                         isPresented = false
                     }

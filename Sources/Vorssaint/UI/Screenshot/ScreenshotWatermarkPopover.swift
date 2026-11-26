@@ -123,10 +123,9 @@ struct ScreenshotWatermarkPopover: View {
                 .lineLimit(1)
                 .truncationMode(.middle)
             Spacer(minLength: 4)
-            Button(strings.folderChoose) {
+            PraxisButton(strings.folderChoose, icon: "folder", role: .secondary, size: .mini) {
                 chooseImage()
             }
-            .controlSize(.small)
         }
     }
 

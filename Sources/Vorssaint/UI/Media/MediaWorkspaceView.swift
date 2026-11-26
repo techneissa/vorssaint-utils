@@ -400,9 +400,9 @@ struct MediaWorkspaceView: View {
                 .disabled(inputURLs.isEmpty || isRunning)
             }
             if selectedTool == .imageCompressor, inputURLs.count > 1 {
-                Toggle(imageText.saveInSubfolder, isOn: $imageSaveInSubfolder)
-                    .toggleStyle(.checkbox)
-                    .disabled(isRunning)
+                TextToggleButton(title: imageText.saveInSubfolder,
+                                 isOn: $imageSaveInSubfolder,
+                                 isEnabled: !isRunning)
             }
         }
         .panelCard()

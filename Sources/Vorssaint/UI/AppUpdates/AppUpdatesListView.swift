@@ -257,9 +257,7 @@ struct AppUpdatesListView: View {
                     }
                     .help(rule.bundleID)
                     Spacer(minLength: 0)
-                    Button(text.removeRule) { updates.removeRule(rule) }
-                        .buttonStyle(.bordered)
-                        .controlSize(.small)
+                    PraxisButton(text.removeRule, role: .ghost, size: .mini) { updates.removeRule(rule) }
                         .disabled(isBusy)
                         .accessibilityLabel("\(text.removeRule): \(rule.name)")
                 }

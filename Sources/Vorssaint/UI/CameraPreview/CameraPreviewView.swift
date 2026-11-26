@@ -52,15 +52,14 @@ struct CameraPreviewView: View {
                 .tint(.white)
         case .denied:
             statusMessage(icon: "video.slash", text: strings.deniedMessage) {
-                Button(l10n.s.permissionOpenSettings) {
+                PraxisButton(l10n.s.permissionOpenSettings, role: .secondary, size: .small) {
                     Permissions.shared.openCameraSettings()
                 }
-                .controlSize(.small)
             }
         case .unavailable:
             statusMessage(icon: "video.slash", text: FeatureStrings.notchActivities(l10n.language).cameraUnavailable) {
-                Button(FeatureStrings.notchActivities(l10n.language).startCamera, action: service.retryCapture)
-                    .controlSize(.small)
+                PraxisButton(FeatureStrings.notchActivities(l10n.language).startCamera,
+                             role: .secondary, size: .small, action: service.retryCapture)
             }
         case .noCamera:
             statusMessage(icon: "web.camera", text: strings.noCameraMessage) { EmptyView() }

@@ -125,15 +125,15 @@ struct PortManagerView: View {
             Spacer(minLength: 4)
             if AppFeature.killProcess.isAvailable {
                 HStack(spacing: 4) {
-                    Button(strings.kill) { force = false; pending = entry }
-                        .buttonStyle(.bordered).controlSize(.mini)
+                    PraxisButton(strings.kill, role: .destructive, size: .mini) { force = false; pending = entry }
                         .disabled(entry.startedAt == nil
                                   || KillProcessService.isProtected(pid: entry.pid, name: entry.processName))
-                    Button { force = true; pending = entry } label: { Image(systemName: "bolt.fill") }
-                        .buttonStyle(.bordered).controlSize(.mini)
-                        .accessibilityLabel(strings.forceKill)
-                        .disabled(entry.startedAt == nil
-                                  || KillProcessService.isProtected(pid: entry.pid, name: entry.processName))
+                    PraxisButton("", icon: "bolt.fill", role: .destructive, size: .mini, help: strings.forceKill) {
+                        force = true; pending = entry
+                    }
+                    .accessibilityLabel(strings.forceKill)
+                    .disabled(entry.startedAt == nil
+                              || KillProcessService.isProtected(pid: entry.pid, name: entry.processName))
                 }
             }
         }

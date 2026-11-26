@@ -20,8 +20,8 @@ struct SystemShortcutTakeOverOffer: View {
             // and the pair lines up under the shortcut field.
             HStack {
                 Spacer()
-                Button(l10n.s.shortcutTakeOverDismiss, action: onDismiss)
-                Button(l10n.s.shortcutTakeOverAction, action: onAccept)
+                PraxisButton(l10n.s.shortcutTakeOverDismiss, role: .ghost, size: .mini, action: onDismiss)
+                PraxisButton(l10n.s.shortcutTakeOverAction, role: .primary, size: .mini, action: onAccept)
             }
             Text(l10n.s.shortcutTakeOverCaption)
                 .font(.caption)

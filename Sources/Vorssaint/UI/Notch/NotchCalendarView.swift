@@ -315,9 +315,9 @@ struct NotchCalendarView: View {
                 .fixedSize(horizontal: false, vertical: true)
             HStack(spacing: 10) {
                 if permissions.calendarAccess == .denied || permissions.calendarAccess == .restricted {
-                    Button(text.settings) { permissions.openCalendarSettings() }
+                    PraxisButton(text.settings, size: .regular, tint: .white) { permissions.openCalendarSettings() }
                 } else {
-                    Button(text.allow) {
+                    PraxisButton(text.allow, size: .regular, tint: .white) {
                         NotchService.shared.open(.calendar)
                         permissions.requestCalendar()
                     }
@@ -329,7 +329,6 @@ struct NotchCalendarView: View {
                 Text(text.requestFailed).font(.caption).foregroundStyle(.orange)
             }
         }
-        .buttonStyle(.bordered)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding(.horizontal, 12)
     }

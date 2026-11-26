@@ -75,9 +75,8 @@ struct NotchFilesView: View {
             if showsArchiveStatus {
                 archiveStatus
                 if archives.mediaSession != nil {
-                    Button(action: archives.showMedia) {
-                        Label(text.resumeMedia, systemImage: "wand.and.stars")
-                    }.controlSize(.small)
+                    PraxisButton(text.resumeMedia, icon: "wand.and.stars", size: .small, tint: .white,
+                                 action: archives.showMedia)
                 }
             }
         }
@@ -250,10 +249,10 @@ struct NotchFilesView: View {
             HStack {
                 Label(text.saved, systemImage: "checkmark.circle.fill").foregroundStyle(.green)
                 Spacer()
-                Button(l10n.s.mediaOpenInFinder) {
+                PraxisButton(l10n.s.mediaOpenInFinder, size: .small, tint: .white) {
                     NSWorkspace.shared.activateFileViewerSelecting(archives.outputURLs)
                 }
-            }.font(.caption).controlSize(.small)
+            }.font(.caption)
         } else if archives.wasCancelled {
             Text(l10n.s.mediaCancelled).font(.caption).foregroundStyle(.secondary)
         }

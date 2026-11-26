@@ -175,8 +175,7 @@ struct NotchNotificationPreviewView: View {
             }
             HStack(spacing: 8) {
                 if let item, notifications.canOpen(item) {
-                    Button(text.open) { service.activateNotice(notice) }
-                        .buttonStyle(.bordered).controlSize(.small)
+                    PraxisButton(text.open, size: .small, tint: .white) { service.activateNotice(notice) }
                         .disabled(notifications.openingID != nil)
                 }
                 if notifications.openingID == notice.notificationID { ProgressView().controlSize(.small) }

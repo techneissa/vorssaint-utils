@@ -32,13 +32,11 @@ struct AdvancedSettings: View {
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                 FlowLayoutLite(spacing: 10) {
-                    Button {
+                    PraxisButton(backup.exportButton, icon: "square.and.arrow.up", role: .secondary) {
                         importFailed = false
                         exported = SettingsBackup.runExportPanel()
-                    } label: {
-                        Label(backup.exportButton, systemImage: "square.and.arrow.up")
                     }
-                    Button {
+                    PraxisButton(backup.importButton, icon: "square.and.arrow.down", role: .secondary) {
                         exported = nil
                         importFailed = false
                         guard let url = SettingsBackup.runImportPanel() else { return }
@@ -48,15 +46,11 @@ struct AdvancedSettings: View {
                         } else {
                             importFailed = true
                         }
-                    } label: {
-                        Label(backup.importButton, systemImage: "square.and.arrow.down")
                     }
-                    Button {
+                    PraxisButton(backup.configFileButton, icon: "doc.badge.gearshape", role: .secondary) {
                         exported = nil
                         importFailed = false
                         showConfigFileConfirm = true
-                    } label: {
-                        Label(backup.configFileButton, systemImage: "doc.badge.gearshape")
                     }
                 }
                 if exported == true {
@@ -81,10 +75,8 @@ struct AdvancedSettings: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
-                Button(role: .destructive) {
+                PraxisButton(l10n.s.advancedClearButton, icon: "lock.slash", role: .destructive) {
                     showClearConfirm = true
-                } label: {
-                    Label(l10n.s.advancedClearButton, systemImage: "lock.slash")
                 }
                 .disabled(working)
                 if cleared == true {
@@ -104,10 +96,8 @@ struct AdvancedSettings: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
-                Button(role: .destructive) {
+                PraxisButton(l10n.s.advancedUninstallButton, icon: "trash", role: .destructive) {
                     showUninstallConfirm = true
-                } label: {
-                    Label(l10n.s.advancedUninstallButton, systemImage: "trash")
                 }
                 .disabled(working)
             }

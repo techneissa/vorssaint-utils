@@ -47,10 +47,10 @@ struct CommandBarSettings: View {
                 // carries an icon: a ⌘ glyph in front of "Open the bar now"
                 // reads as the shortcut that opens it, which it is not.
                 HStack(spacing: 10) {
-                    Button(text.openButton) {
+                    PraxisButton(text.openButton, role: .secondary, size: .small) {
                         CommandBarService.shared.show()
                     }
-                    Button(text.resetPositionButton) {
+                    PraxisButton(text.resetPositionButton, role: .ghost, size: .small) {
                         CommandBarService.shared.resetPanelPosition()
                     }
                     .disabled(!service.hasCustomPosition)
@@ -80,7 +80,7 @@ struct CommandBarSettings: View {
                 // No callback: the bar reads this on every open, and opening
                 // Settings has already hidden it, so the two can never be on
                 // screen with a stale value between them.
-                Toggle(text.compactModeToggle, isOn: $compactMode)
+                PraxisSettingsToggle(label: text.compactModeToggle, isOn: $compactMode)
                 Text(text.compactModeCaption)
                     .font(.caption)
                     .foregroundStyle(.secondary)
@@ -121,7 +121,7 @@ struct CommandBarSettings: View {
                     // Like compact mode this needs no callback: the bar reads
                     // the toggle on every open, so there is no live state to
                     // sync.
-                    Toggle(text.asciiLayoutToggle, isOn: $asciiLayoutEnabled)
+                    PraxisSettingsToggle(label: text.asciiLayoutToggle, isOn: $asciiLayoutEnabled)
                     Text(text.asciiLayoutCaption)
                         .font(.caption)
                         .foregroundStyle(.secondary)
@@ -131,10 +131,8 @@ struct CommandBarSettings: View {
             }
 
             Section {
-                Button {
+                PraxisButton(text.appCenterTitle, icon: "app.badge", role: .secondary) {
                     showsAppShortcuts = true
-                } label: {
-                    Label(text.appCenterTitle, systemImage: "app.badge")
                 }
                 Text(text.appCenterCaption)
                     .font(.caption)
@@ -143,10 +141,10 @@ struct CommandBarSettings: View {
 
             Section {
                 ForEach(CommandBarSource.allCases) { source in
-                    Toggle(isOn: binding(for: source)) {
-                        Label(title(for: source), systemImage: source.symbolName)
-                    }
-                    .disabled(source.isAlwaysOn)
+                    PraxisSettingsToggle(label: title(for: source),
+                                         icon: source.symbolName,
+                                         isOn: binding(for: source))
+                        .disabled(source.isAlwaysOn)
                 }
             } header: {
                 Text(text.sourcesTitle)
@@ -181,10 +179,8 @@ struct CommandBarSettings: View {
                             .controlSize(.mini)
                     }
                 }
-                Button {
+                PraxisButton(text.filesAddFolder, icon: "plus", role: .secondary, size: .mini) {
                     addFileScope()
-                } label: {
-                    Label(text.filesAddFolder, systemImage: "plus")
                 }
                 DisclosureHeaderRow(isExpanded: $showsFileOptions) {
                     Text(FeatureStrings.recorder(l10n.language).moreOptions)
@@ -254,10 +250,8 @@ struct CommandBarSettings: View {
                             .controlSize(.mini)
                     }
                 }
-                Button {
+                PraxisButton(text.linkAddButton, icon: "plus", role: .secondary, size: .mini) {
                     editing = CommandBarLink()
-                } label: {
-                    Label(text.linkAddButton, systemImage: "plus")
                 }
             } header: {
                 Text(text.linksTitle)
@@ -358,7 +352,7 @@ struct CommandBarSettings: View {
                             .controlSize(.mini)
                     }
                 }
-                Button(text.forgetAllButton) {
+                PraxisButton(text.forgetAllButton, icon: "trash", role: .destructive, size: .mini) {
                     CommandBarService.shared.forgetLearnedRanking()
                 }
             } header: {
@@ -595,7 +589,10 @@ private struct CommandBarLinkEditor: View {
                         .textFieldStyle(.roundedBorder)
                     if draft.kind == .place || draft.kind == .script {
                         // Typing a path by hand is how people get it wrong.
-                        Button(FeatureStrings.radialMenu(l10n.language).chooseButton) {
+                        PraxisButton(FeatureStrings.radialMenu(l10n.language).chooseButton,
+                                     icon: "folder",
+                                     role: .secondary,
+                                     size: .mini) {
                             chooseDestination()
                         }
                     }
@@ -633,9 +630,9 @@ private struct CommandBarLinkEditor: View {
                     Text(text.scriptHint)
                         .font(.caption)
                         .foregroundStyle(.secondary)
-                    Toggle(text.scriptRunsWithoutArgument, isOn: $draft.runsWithoutArgument)
+                    PraxisSettingsToggle(label: text.scriptRunsWithoutArgument, isOn: $draft.runsWithoutArgument)
                         .font(.caption)
-                    Toggle(text.scriptRunsDirectly, isOn: $draft.runsDirectly)
+                    PraxisSettingsToggle(label: text.scriptRunsDirectly, isOn: $draft.runsDirectly)
                         .font(.caption)
                 }
             }

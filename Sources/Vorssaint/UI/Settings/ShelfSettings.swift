@@ -24,7 +24,7 @@ struct ShelfSettings: View {
     var body: some View {
         Form {
             Section {
-                Toggle(l10n.s.shelfEnable, isOn: $enabled)
+                PraxisSettingsToggle(label: l10n.s.shelfEnable, isOn: $enabled)
                     .onChange(of: enabled) { _, _ in
                         ShelfService.shared.syncWithPreferences()
                     }
@@ -59,7 +59,7 @@ struct ShelfSettings: View {
                 }
 
                 Section {
-                    Toggle(l10n.s.shelfShortcutToggle, isOn: $shortcutEnabled)
+                    PraxisSettingsToggle(label: l10n.s.shelfShortcutToggle, isOn: $shortcutEnabled)
                         .onChange(of: shortcutEnabled) { _, _ in
                             ShelfService.shared.syncHotkey()
                         }
@@ -73,7 +73,7 @@ struct ShelfSettings: View {
                     }
                     if shortcutEnabled {
                         VStack(alignment: .leading, spacing: 3) {
-                            Toggle(l10n.s.shelfShortcutFinderSelection, isOn: $shortcutAddsFinderSelection)
+                            PraxisSettingsToggle(label: l10n.s.shelfShortcutFinderSelection, isOn: $shortcutAddsFinderSelection)
                             Text(l10n.s.shelfShortcutFinderSelectionCaption)
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
@@ -85,7 +85,7 @@ struct ShelfSettings: View {
                         }
                     }
                     VStack(alignment: .leading, spacing: 3) {
-                        Toggle(l10n.s.shelfShakeToggle, isOn: $shake)
+                        PraxisSettingsToggle(label: l10n.s.shelfShakeToggle, isOn: $shake)
                             .onChange(of: shake) { _, _ in
                                 ShelfService.shared.syncDragMonitor()
                             }
@@ -94,7 +94,7 @@ struct ShelfSettings: View {
                             .foregroundStyle(.secondary)
                     }
                     VStack(alignment: .leading, spacing: 3) {
-                        Toggle(l10n.s.shelfDropZoneToggle, isOn: $dropZone)
+                        PraxisSettingsToggle(label: l10n.s.shelfDropZoneToggle, isOn: $dropZone)
                             .onChange(of: dropZone) { _, _ in
                                 ShelfService.shared.syncDragMonitor()
                             }
@@ -121,39 +121,39 @@ struct ShelfSettings: View {
                         }
                     }
                     VStack(alignment: .leading, spacing: 3) {
-                        Toggle(l10n.s.shelfEdgeToggle, isOn: $edgeDrag)
+                        PraxisSettingsToggle(
+                            label: l10n.s.shelfEdgeToggle,
+                            note: l10n.s.shelfEdgeCaption,
+                            isOn: $edgeDrag
+                        )
                             .onChange(of: edgeDrag) { _, _ in
                                 ShelfService.shared.syncDragMonitor()
                             }
-                        Text(l10n.s.shelfEdgeCaption)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
                     }
-                    Button {
+                    PraxisButton(l10n.s.shelfOpenNow, icon: "tray.and.arrow.down", role: .secondary, size: .small) {
                         ShelfService.shared.summon()
-                    } label: {
-                        Label(l10n.s.shelfOpenNow, systemImage: "tray.and.arrow.down")
                     }
                 }
 
                 Section(l10n.s.shelfBehaviorTitle) {
                     VStack(alignment: .leading, spacing: 3) {
-                        Toggle(l10n.s.shelfCloseAfterDrop, isOn: $closeAfterDrop)
+                        PraxisSettingsToggle(label: l10n.s.shelfCloseAfterDrop, isOn: $closeAfterDrop)
                         Text(l10n.s.shelfCloseAfterDropCaption)
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
                     VStack(alignment: .leading, spacing: 3) {
-                        Toggle(l10n.s.shelfRemoveAfterDrop, isOn: $removeAfterDrop)
+                        PraxisSettingsToggle(label: l10n.s.shelfRemoveAfterDrop, isOn: $removeAfterDrop)
                         Text(l10n.s.shelfRemoveAfterDropCaption)
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
                     VStack(alignment: .leading, spacing: 3) {
-                        Toggle(l10n.s.shelfClearOnClose, isOn: $clearOnClose)
-                        Text(l10n.s.shelfClearOnCloseCaption)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
+                        PraxisSettingsToggle(
+                            label: l10n.s.shelfClearOnClose,
+                            note: l10n.s.shelfClearOnCloseCaption,
+                            isOn: $clearOnClose
+                        )
                     }
                 }
 
@@ -180,10 +180,8 @@ struct ShelfSettings: View {
                             }
                         }
                     }
-                    Button {
+                    PraxisButton(l10n.s.autoQuitAddApp, icon: "plus", role: .secondary, size: .mini) {
                         showingAppPicker = true
-                    } label: {
-                        Label(l10n.s.autoQuitAddApp, systemImage: "plus")
                     }
                     Text(l10n.s.shelfExclusionsCaption)
                         .font(.caption)

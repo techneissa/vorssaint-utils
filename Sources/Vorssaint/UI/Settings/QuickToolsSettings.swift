@@ -32,10 +32,8 @@ struct QuickToolsSettings: View {
         Form {
             if AppFeature.quickLauncher.isAvailable {
                 Section {
-                    Button {
+                    PraxisButton(l10n.s.launcherOpenNow, icon: "square.grid.2x2", role: .secondary) {
                         QuickLauncherService.shared.show()
-                    } label: {
-                        Label(l10n.s.launcherOpenNow, systemImage: "square.grid.2x2")
                     }
                     Text(l10n.s.launcherCaption)
                         .font(.caption)
@@ -43,7 +41,7 @@ struct QuickToolsSettings: View {
                     Text(l10n.s.launcherEditHint)
                         .font(.caption)
                         .foregroundStyle(.tertiary)
-                    Toggle(l10n.s.quickToolShortcutToggle, isOn: $launcherShortcutEnabled)
+                    PraxisSettingsToggle(label: l10n.s.quickToolShortcutToggle, isOn: $launcherShortcutEnabled)
                         .onChange(of: launcherShortcutEnabled) { _, _ in
                             QuickLauncherService.shared.syncWithPreferences()
                         }
@@ -64,13 +62,12 @@ struct QuickToolsSettings: View {
 
             if AppFeature.quickToggles.isAvailable {
                 Section {
-                    Button {
+                    PraxisButton(colorScheme == .dark
+                                    ? FeatureStrings.quickToggles(l10n.language).darkModeToLight
+                                    : FeatureStrings.quickToggles(l10n.language).darkModeToDark,
+                                 icon: colorScheme == .dark ? "sun.max.fill" : "moon.fill",
+                                 role: .secondary) {
                         QuickTogglesService.shared.toggleDarkMode()
-                    } label: {
-                        Label(colorScheme == .dark
-                                ? FeatureStrings.quickToggles(l10n.language).darkModeToLight
-                                : FeatureStrings.quickToggles(l10n.language).darkModeToDark,
-                              systemImage: colorScheme == .dark ? "sun.max.fill" : "moon.fill")
                     }
                     if brightness.keyboardLightEnabled != nil {
                         Toggle(isOn: Binding(
@@ -106,15 +103,14 @@ struct QuickToolsSettings: View {
 
             if AppFeature.quitApps.isAvailable {
                 Section {
-                    Button {
+                    PraxisButton(FeatureStrings.quickToggles(l10n.language).quitAllTitle,
+                                 icon: "xmark.app",
+                                 role: .secondary) {
                         QuickTogglesService.shared.showQuitApps()
-                    } label: {
-                        Label(FeatureStrings.quickToggles(l10n.language).quitAllTitle,
-                              systemImage: "xmark.app")
                     }
                     QuitAllExceptionsList()
-                    Toggle("\(l10n.s.quickToolShortcutToggle): \(FeatureStrings.quickToggles(l10n.language).quitAllTitle)",
-                           isOn: $quitAllShortcutEnabled)
+                    PraxisSettingsToggle(label: "\(l10n.s.quickToolShortcutToggle): \(FeatureStrings.quickToggles(l10n.language).quitAllTitle)",
+                                         isOn: $quitAllShortcutEnabled)
                         .onChange(of: quitAllShortcutEnabled) { _, _ in
                             QuickTogglesService.shared.syncWithPreferences()
                         }
@@ -127,8 +123,8 @@ struct QuickToolsSettings: View {
                             .font(.caption)
                             .foregroundStyle(.orange)
                     }
-                    Toggle("\(l10n.s.quickToolShortcutToggle): \(FeatureStrings.quickToggles(l10n.language).quitOthersTitle)",
-                           isOn: $quitOthersShortcutEnabled)
+                    PraxisSettingsToggle(label: "\(l10n.s.quickToolShortcutToggle): \(FeatureStrings.quickToggles(l10n.language).quitOthersTitle)",
+                                         isOn: $quitOthersShortcutEnabled)
                         .onChange(of: quitOthersShortcutEnabled) { _, _ in
                             QuickTogglesService.shared.syncWithPreferences()
                         }
@@ -152,28 +148,27 @@ struct QuickToolsSettings: View {
 
             if AppFeature.micMute.isAvailable {
                 Section {
-                    Button {
+                    PraxisButton(micMute.isMuted ? l10n.s.micUnmuteName : l10n.s.micMuteName,
+                                 icon: micMute.controlSymbol,
+                                 role: .secondary) {
                         MicMuteService.shared.toggle()
-                    } label: {
-                        Label(micMute.isMuted ? l10n.s.micUnmuteName : l10n.s.micMuteName,
-                              systemImage: micMute.controlSymbol)
                     }
                     microphoneStatus
                     Text(l10n.s.micMuteCaption)
                         .font(.caption)
                         .foregroundStyle(.secondary)
-                    Toggle(l10n.s.micMuteFollowCallAppsToggle, isOn: $micFollowCallApps)
+                    PraxisSettingsToggle(label: l10n.s.micMuteFollowCallAppsToggle, isOn: $micFollowCallApps)
                         .onChange(of: micFollowCallApps) { _, _ in
                             micMute.syncWithPreferences()
                         }
                     Text(l10n.s.micMuteFollowCallAppsCaption)
                         .font(.caption)
                         .foregroundStyle(.secondary)
-                    Toggle(l10n.s.micMuteMenuBarToggle, isOn: $micMenuBarIndicator)
+                    PraxisSettingsToggle(label: l10n.s.micMuteMenuBarToggle, isOn: $micMenuBarIndicator)
                     Text(l10n.s.micMuteMenuBarCaption)
                         .font(.caption)
                         .foregroundStyle(.secondary)
-                    Toggle(l10n.s.quickToolShortcutToggle, isOn: $micShortcutEnabled)
+                    PraxisSettingsToggle(label: l10n.s.quickToolShortcutToggle, isOn: $micShortcutEnabled)
                         .onChange(of: micShortcutEnabled) { _, _ in
                             MicMuteService.shared.syncWithPreferences()
                         }
@@ -197,16 +192,14 @@ struct QuickToolsSettings: View {
 
             if AppFeature.cameraPreview.isAvailable {
                 Section {
-                    Button {
+                    PraxisButton(FeatureStrings.cameraPreview(l10n.language).openButton,
+                                 icon: "web.camera", role: .secondary) {
                         CameraPreviewService.shared.show()
-                    } label: {
-                        Label(FeatureStrings.cameraPreview(l10n.language).openButton,
-                              systemImage: "web.camera")
                     }
                     Text(FeatureStrings.cameraPreview(l10n.language).panelCaption)
                         .font(.caption)
                         .foregroundStyle(.secondary)
-                    Toggle(l10n.s.quickToolShortcutToggle, isOn: $cameraShortcutEnabled)
+                    PraxisSettingsToggle(label: l10n.s.quickToolShortcutToggle, isOn: $cameraShortcutEnabled)
                         .onChange(of: cameraShortcutEnabled) { _, _ in
                             CameraPreviewService.shared.syncWithPreferences()
                         }
@@ -230,16 +223,15 @@ struct QuickToolsSettings: View {
 
             if AppFeature.wallpaper.isAvailable {
                 Section {
-                    Toggle(FeatureStrings.wallpaper(l10n.language).applyAllDisplays,
-                           isOn: Binding(
-                            get: { WallpaperService.shared.applyAllDisplays },
-                            set: { WallpaperService.shared.applyAllDisplays = $0 }
-                           ))
-                    Button {
+                    PraxisSettingsToggle(label: FeatureStrings.wallpaper(l10n.language).applyAllDisplays,
+                                         isOn: Binding(
+                                          get: { WallpaperService.shared.applyAllDisplays },
+                                          set: { WallpaperService.shared.applyAllDisplays = $0 }
+                                         ))
+                    PraxisButton(FeatureStrings.wallpaper(l10n.language).openSystemSettings,
+                                 icon: "gearshape",
+                                 role: .secondary) {
                         WallpaperService.shared.openSystemWallpaperSettings()
-                    } label: {
-                        Label(FeatureStrings.wallpaper(l10n.language).openSystemSettings,
-                              systemImage: "gearshape")
                     }
                 } header: {
                     Text(FeatureStrings.wallpaper(l10n.language).pageTitle)
@@ -249,11 +241,9 @@ struct QuickToolsSettings: View {
 
             if AppFeature.scratchpad.isAvailable {
                 Section {
-                    Button {
+                    PraxisButton(FeatureStrings.scratchpad(l10n.language).openButton,
+                                 icon: "note.text", role: .secondary) {
                         ScratchpadService.shared.show()
-                    } label: {
-                        Label(FeatureStrings.scratchpad(l10n.language).openButton,
-                              systemImage: "note.text")
                     }
                     Text(FeatureStrings.scratchpad(l10n.language).panelCaption)
                         .font(.caption)
@@ -272,8 +262,7 @@ struct QuickToolsSettings: View {
                     Text(FeatureStrings.scratchpad(l10n.language).retentionCaption)
                         .font(.caption)
                         .foregroundStyle(.secondary)
-                    Toggle(FeatureStrings.scratchpad(l10n.language).closeOnClickOutside,
-                           isOn: $scratchpadCloseOnClickOutside)
+                    PraxisSettingsToggle(label: FeatureStrings.scratchpad(l10n.language).closeOnClickOutside, isOn: $scratchpadCloseOnClickOutside)
                         .onChange(of: scratchpadCloseOnClickOutside) { _, _ in
                             ScratchpadService.shared.outsideClickPreferenceDidChange()
                         }
@@ -302,7 +291,7 @@ struct QuickToolsSettings: View {
                         .font(.caption)
                         .foregroundStyle(.secondary)
                     }
-                    Toggle(l10n.s.quickToolShortcutToggle, isOn: $scratchpadShortcutEnabled)
+                    PraxisSettingsToggle(label: l10n.s.quickToolShortcutToggle, isOn: $scratchpadShortcutEnabled)
                         .onChange(of: scratchpadShortcutEnabled) { _, _ in
                             ScratchpadService.shared.syncWithPreferences()
                         }
@@ -323,18 +312,17 @@ struct QuickToolsSettings: View {
 
             if AppFeature.cleaningMode.isAvailable {
                 Section {
-                    Button {
+                    PraxisButton(l10n.s.cleaningStartNow, icon: "bubbles.and.sparkles", role: .secondary) {
                         CleaningModeManager.shared.activate()
-                    } label: {
-                        Label(l10n.s.cleaningStartNow, systemImage: "bubbles.and.sparkles")
                     }
                     Text(l10n.s.cleaningPanelCaption)
                         .font(.caption)
                         .foregroundStyle(.secondary)
-                    Toggle(l10n.s.cleaningKeepScreenVisibleToggle, isOn: $cleaningModeKeepScreenVisible)
-                    Text(l10n.s.cleaningKeepScreenVisibleCaption)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                    PraxisSettingsToggle(
+                        label: l10n.s.cleaningKeepScreenVisibleToggle,
+                        note: l10n.s.cleaningKeepScreenVisibleCaption,
+                        isOn: $cleaningModeKeepScreenVisible
+                    )
                 } header: {
                     Text(l10n.s.cleaningMenuItem)
                 }
@@ -352,7 +340,7 @@ struct QuickToolsSettings: View {
                 .foregroundStyle(.orange)
         }
         if micMute.warning == .manualRestore {
-            Button(l10n.s.micManualRestoreChecked) { micMute.acknowledgeManualRestore() }
+            PraxisButton(l10n.s.micManualRestoreChecked, role: .secondary, size: .mini) { micMute.acknowledgeManualRestore() }
         }
     }
 

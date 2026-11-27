@@ -28,7 +28,7 @@ struct GeneralToolSettings: View {
                         Divider()
                         SettingsRow(symbol: nil, title: text.iconMissingTitle,
                                     caption: text.iconMissingCaption) {
-                            Button(l10n.s.showMenuBarIcon) {
+                            PraxisButton(l10n.s.showMenuBarIcon, role: .secondary) {
                                 appDelegate()?.reshowStatusItem()
                             }
                         }
@@ -261,7 +261,7 @@ private struct MusicBlockingSettings: View {
                     Spacer()
                     Text(replacementName)
                         .foregroundStyle(.secondary)
-                    Button(l10n.s.musicBlockChooseApp) { chooseReplacement() }
+                    PraxisButton(l10n.s.musicBlockChooseApp, role: .secondary, size: .mini) { chooseReplacement() }
                     if !replacementPath.isEmpty {
                         Button {
                             replacementPath = ""
@@ -275,7 +275,7 @@ private struct MusicBlockingSettings: View {
                 }
                 .padding(.leading, settingsRowTextInset)
                 if !replacementPath.isEmpty {
-                    Toggle(l10n.s.musicBlockPlayReplacement, isOn: $playReplacement)
+                    PraxisSettingsToggle(label: l10n.s.musicBlockPlayReplacement, isOn: $playReplacement)
                         .padding(.leading, settingsRowTextInset)
                 }
                 if replacementRejected {

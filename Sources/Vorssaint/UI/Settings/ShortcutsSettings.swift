@@ -60,11 +60,9 @@ struct ShortcutsSettings: View {
 
             if AppFeature.commandBar.isAvailable {
                 Section {
-                    Button {
+                    PraxisButton(FeatureStrings.commandBar(l10n.language).appCenterTitle,
+                                 icon: "app.badge", role: .secondary) {
                         showsAppShortcuts = true
-                    } label: {
-                        Label(FeatureStrings.commandBar(l10n.language).appCenterTitle,
-                              systemImage: "app.badge")
                     }
                     Text(FeatureStrings.commandBar(l10n.language).appCenterCaption)
                         .font(.caption)
@@ -302,8 +300,10 @@ private struct KeyboardBrightnessShortcutToggle: View {
     @Binding var isEnabled: Bool
 
     var body: some View {
-        Toggle(FeatureStrings.brightness(l10n.language).keyboardBrightnessShortcuts,
-               isOn: $isEnabled)
+        PraxisSettingsToggle(
+            label: FeatureStrings.brightness(l10n.language).keyboardBrightnessShortcuts,
+            isOn: $isEnabled
+        )
             .onChange(of: isEnabled) { _, _ in
                 brightness.syncWithPreferences()
             }
@@ -342,7 +342,9 @@ private struct RadialMenuShortcutsRow: View {
                      : shortcuts.map(\.displayString).joined(separator: "\n"))
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.trailing)
-                Button(FeatureStrings.radialMenu(l10n.language).manageButton) {
+                PraxisButton(FeatureStrings.radialMenu(l10n.language).manageButton,
+                             role: .secondary,
+                             size: .mini) {
                     SettingsRouter.shared.request(role.feature.settingsDestination,
                                                   sidebarFeature: role.feature)
                 }

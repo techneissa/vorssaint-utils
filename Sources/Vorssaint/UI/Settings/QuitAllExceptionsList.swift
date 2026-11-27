@@ -50,12 +50,9 @@ struct QuitAllExceptionsList: View {
                 }
             }
 
-            Button {
+            PraxisButton(l10n.s.autoQuitAddApp, icon: "plus", role: .secondary, size: .mini) {
                 showingAppPicker = true
-            } label: {
-                Label(l10n.s.autoQuitAddApp, systemImage: "plus")
             }
-            .controlSize(.small)
             .frame(maxWidth: .infinity, alignment: .leading)
 
             Text(strings.exceptionsCaption)

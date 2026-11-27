@@ -64,7 +64,7 @@ struct RadialMenuSettings: View {
     var body: some View {
         Form {
             Section {
-                Toggle(text.enableLabel, isOn: $enabled)
+                PraxisSettingsToggle(label: text.enableLabel, isOn: $enabled)
                 Text(text.hubDescription)
                     .font(.caption)
                     .foregroundStyle(.secondary)
@@ -90,7 +90,7 @@ struct RadialMenuSettings: View {
                     Text(text.positionCenter).tag(false)
                 }
                 .pickerStyle(.segmented)
-                Button(text.tryButton) {
+                PraxisButton(text.tryButton, role: .secondary, size: .small) {
                     RadialMenuService.shared.presentPreview(for: selectedProfile)
                 }
             } header: {
@@ -141,10 +141,8 @@ struct RadialMenuSettings: View {
                     .foregroundStyle(.secondary)
 
                 if level.count < RadialMenuSupport.maxItemsPerWheel {
-                    Button {
+                    PraxisButton(text.addButton, icon: "plus", role: .secondary, size: .mini) {
                         editing = RadialMenuItem(kind: .app)
-                    } label: {
-                        Label(text.addButton, systemImage: "plus")
                     }
                 }
 
@@ -366,16 +364,16 @@ struct RadialMenuSettings: View {
             buttonTestRow(for: profile.mouseButton)
         }
 
-        Toggle(text.trackpadTapLabel, isOn: Binding(
-            get: { profile.trackpadTap },
-            set: { on in
-                guard profiles.indices.contains(pIndex) else { return }
-                // One wheel owns the tap: claiming it here releases the others.
-                for index in profiles.indices { profiles[index].trackpadTap = on && index == pIndex }
-                persist()
-                if on, !permissions.accessibility { permissions.requestAccessibility() }
-            }
-        ))
+        PraxisSettingsToggle(label: text.trackpadTapLabel, isOn: Binding(
+                                 get: { profile.trackpadTap },
+                                 set: { on in
+                                     guard profiles.indices.contains(pIndex) else { return }
+                                     // One wheel owns the tap: claiming it here releases the others.
+                                     for index in profiles.indices { profiles[index].trackpadTap = on && index == pIndex }
+                                     persist()
+                                     if on, !permissions.accessibility { permissions.requestAccessibility() }
+                                 }
+                             ))
         .disabled(!enabled)
 
         if profile.trackpadTap, MiddleClickSupport.radialMenuTapFingers(

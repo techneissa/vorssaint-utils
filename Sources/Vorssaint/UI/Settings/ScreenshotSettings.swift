@@ -61,20 +61,17 @@ struct ScreenshotCaptureSettings: View {
     var body: some View {
         Group {
             Section {
-                Button {
+                PraxisButton(tool == .scrolling ? strings.scrollingCaptureButton : strings.captureButton,
+                             icon: tool.systemImageName,
+                             role: .secondary,
+                             fillWidth: true) {
                     ScreenCaptureService.shared.capture(initial: tool)
-                } label: {
-                    Label(tool == .scrolling ? strings.scrollingCaptureButton : strings.captureButton,
-                          systemImage: tool.systemImageName)
-                        .frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.bordered)
-                .controlSize(.large)
                 Text(tool == .scrolling ? strings.scrollingCaptureCaption : strings.panelCaption)
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 if tool == .scrolling {
-                    Toggle(strings.scrollingAutoScrollToggle, isOn: $autoScroll)
+                    PraxisSettingsToggle(label: strings.scrollingAutoScrollToggle, isOn: $autoScroll)
                     Text(strings.scrollingAutoScrollCaption)
                         .font(.caption)
                         .foregroundStyle(.secondary)
@@ -82,7 +79,7 @@ struct ScreenshotCaptureSettings: View {
                         PermissionRow(kind: .accessibility)
                     }
                 }
-                Toggle(strings.fullScreenShortcutTitle, isOn: $fullScreenShortcutEnabled)
+                PraxisSettingsToggle(label: strings.fullScreenShortcutTitle, isOn: $fullScreenShortcutEnabled)
                     .onChange(of: fullScreenShortcutEnabled) { _, _ in
                         ScreenshotService.shared.syncWithPreferences()
                     }
@@ -95,7 +92,7 @@ struct ScreenshotCaptureSettings: View {
                         .font(.caption)
                         .foregroundStyle(.orange)
                 }
-                Toggle(strings.editLastCapture, isOn: $lastCaptureShortcutEnabled)
+                PraxisSettingsToggle(label: strings.editLastCapture, isOn: $lastCaptureShortcutEnabled)
                     .onChange(of: lastCaptureShortcutEnabled) { _, _ in
                         ScreenshotService.shared.syncWithPreferences()
                     }
@@ -109,7 +106,7 @@ struct ScreenshotCaptureSettings: View {
                         .font(.caption)
                         .foregroundStyle(.orange)
                 }
-                Toggle(strings.editClipboardImage, isOn: $clipboardShortcutEnabled)
+                PraxisSettingsToggle(label: strings.editClipboardImage, isOn: $clipboardShortcutEnabled)
                     .onChange(of: clipboardShortcutEnabled) { _, _ in
                         ScreenshotService.shared.syncWithPreferences()
                     }
@@ -132,12 +129,12 @@ struct ScreenshotCaptureSettings: View {
 
             Section {
                 if tool != .scrolling {
-                    Toggle(strings.freezeToggle, isOn: $freeze)
+                    PraxisSettingsToggle(label: strings.freezeToggle, isOn: $freeze)
                     Text(strings.freezeCaption)
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
-                Toggle(strings.hideVorssaintWindowsToggle, isOn: $hideVorssaintWindows)
+                PraxisSettingsToggle(label: strings.hideVorssaintWindowsToggle, isOn: $hideVorssaintWindows)
                 Picker(strings.delayLabel, selection: $delay) {
                     ForEach(ScreenshotSupport.allowedDelays, id: \.self) { seconds in
                         if seconds == 0 {
@@ -149,16 +146,16 @@ struct ScreenshotCaptureSettings: View {
                 }
                 .pickerStyle(.segmented)
                 if tool != .scrolling {
-                    Toggle(strings.pointerToggle, isOn: $includePointer)
+                    PraxisSettingsToggle(label: strings.pointerToggle, isOn: $includePointer)
                 }
-                Toggle(strings.lastRegionToggle, isOn: $showLastRegion)
-                Toggle(strings.highlightWindowsToggle, isOn: $highlightWindows)
+                PraxisSettingsToggle(label: strings.lastRegionToggle, isOn: $showLastRegion)
+                PraxisSettingsToggle(label: strings.highlightWindowsToggle, isOn: $highlightWindows)
                 Text(strings.highlightWindowsCaption)
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 DisclosureGroup {
-                    Toggle(strings.loupeStartsOnToggle, isOn: $loupeStartsOn)
-                    Toggle(strings.loupeRememberZoomToggle, isOn: $rememberLoupeZoom)
+                    PraxisSettingsToggle(label: strings.loupeStartsOnToggle, isOn: $loupeStartsOn)
+                    PraxisSettingsToggle(label: strings.loupeRememberZoomToggle, isOn: $rememberLoupeZoom)
                     if !rememberLoupeZoom {
                         Picker(strings.loupeDefaultZoomLabel, selection: $loupeDefaultZoom) {
                             ForEach(ScreenshotSupport.captureLoupeDefaultZooms, id: \.self) { zoom in
@@ -186,15 +183,15 @@ struct ScreenshotCaptureSettings: View {
             }
 
             Section {
-                Toggle(strings.autoCopyToggle, isOn: autoCopyBinding)
+                PraxisSettingsToggle(label: strings.autoCopyToggle, isOn: autoCopyBinding)
                 Text(strings.autoCopyCaption)
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                Toggle(strings.copyImageOnlyToggle, isOn: $copyImageOnly)
+                PraxisSettingsToggle(label: strings.copyImageOnlyToggle, isOn: $copyImageOnly)
                 Text(strings.copyImageOnlyCaption)
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                Toggle(strings.addToShelfToggle, isOn: addToShelfBinding)
+                PraxisSettingsToggle(label: strings.addToShelfToggle, isOn: addToShelfBinding)
                     .disabled(!shelfIsOn)
                 Text(strings.addToShelfCaption)
                     .font(.caption)
@@ -202,7 +199,7 @@ struct ScreenshotCaptureSettings: View {
                 folderRow
                 subfolderRow
                 fileNameRow
-                Toggle(strings.downscaleToggle, isOn: $downscale)
+                PraxisSettingsToggle(label: strings.downscaleToggle, isOn: $downscale)
                 Text(strings.downscaleCaption)
                     .font(.caption)
                     .foregroundStyle(.secondary)
@@ -217,10 +214,10 @@ struct ScreenshotCaptureSettings: View {
             }
 
             Section {
-                Toggle(strings.shareEnabledToggle, isOn: $sharingEnabled)
+                PraxisSettingsToggle(label: strings.shareEnabledToggle, isOn: $sharingEnabled)
                     .onChange(of: sharingEnabled) { _, _ in service.syncWithPreferences() }
                 if sharingEnabled {
-                    Toggle(strings.uploadLastCapture, isOn: $uploadShortcutEnabled)
+                    PraxisSettingsToggle(label: strings.uploadLastCapture, isOn: $uploadShortcutEnabled)
                         .onChange(of: uploadShortcutEnabled) { _, _ in service.syncWithPreferences() }
                     ShortcutPreferenceRow(role: .screenshotUpload,
                                           isEnabled: uploadShortcutEnabled) {
@@ -242,10 +239,8 @@ struct ScreenshotCaptureSettings: View {
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
-                Button {
+                PraxisButton(strings.sharePrivacyButton, icon: "hand.raised", role: .secondary) {
                     showingSharePrivacy = true
-                } label: {
-                    Label(strings.sharePrivacyButton, systemImage: "hand.raised")
                 }
                 if !sharing.records.isEmpty {
                     Button {
@@ -315,7 +310,7 @@ struct ScreenshotCaptureSettings: View {
                     .foregroundStyle(.secondary)
             }
             if usesAutomaticConfirmationPreview {
-                Toggle(strings.confirmationPreviewToggle, isOn: $previewEnabled)
+                PraxisSettingsToggle(label: strings.confirmationPreviewToggle, isOn: $previewEnabled)
                 if previewEnabled {
                     Picker(strings.confirmationPreviewDurationLabel, selection: $previewDuration) {
                         ForEach(ScreenshotSupport.confirmationPreviewDurations, id: \.self) { seconds in
@@ -344,7 +339,7 @@ struct ScreenshotCaptureSettings: View {
 
     private var previewFocusRow: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Toggle(strings.previewFocusToggle, isOn: $previewTakesFocus)
+            PraxisSettingsToggle(label: strings.previewFocusToggle, isOn: $previewTakesFocus)
             Text(strings.previewFocusCaption)
                 .font(.caption)
                 .foregroundStyle(.secondary)

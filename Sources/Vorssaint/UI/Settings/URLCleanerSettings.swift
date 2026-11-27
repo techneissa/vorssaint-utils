@@ -31,7 +31,7 @@ struct URLCleanerSettings: View {
     var body: some View {
         Form {
             Section {
-                Toggle(l10n.s.urlCleanerEnable, isOn: $enabled)
+                PraxisSettingsToggle(label: l10n.s.urlCleanerEnable, isOn: $enabled)
                     .onChange(of: enabled) { _, _ in
                         URLCleanerService.shared.syncWithPreferences()
                     }
@@ -108,10 +108,15 @@ struct URLCleanerSettings: View {
                     .disabled(input.isEmpty)
                 }
                 HStack {
-                    Button(l10n.s.urlCleanerPasteButton) { paste() }
+                    PraxisButton(l10n.s.urlCleanerPasteButton,
+                                 icon: "doc.on.clipboard",
+                                 role: .secondary,
+                                 size: .mini) { paste() }
                     Spacer()
-                    Button(l10n.s.urlCleanerCopyButton) { copy() }
-                        .buttonStyle(.borderedProminent)
+                    PraxisButton(l10n.s.urlCleanerCopyButton,
+                                 icon: "doc.on.doc",
+                                 role: .primary,
+                                 size: .mini) { copy() }
                         .disabled(result == nil)
                 }
                 if let output = result?.url {

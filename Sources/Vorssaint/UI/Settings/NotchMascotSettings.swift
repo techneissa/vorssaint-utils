@@ -97,12 +97,12 @@ struct NotchMascotSettings: View {
             }
             Spacer(minLength: 12)
             if installed {
-                Button(notch.enable) {
+                PraxisButton(notch.enable, role: .secondary, size: .mini) {
                     islandEnabled = true
                     NotchService.shared.syncWithPreferences()
                 }
             } else {
-                Button(editor.openFeatures) { AppFeature.notch.showInFeatures() }
+                PraxisButton(editor.openFeatures, role: .secondary, size: .mini) { AppFeature.notch.showInFeatures() }
             }
         }
         .padding(12)
@@ -307,15 +307,12 @@ private struct NotchMascotStageCard: View {
             HStack(alignment: .firstTextBaseline) {
                 Text(text.momentsTitle).font(.headline)
                 Spacer(minLength: 12)
-                Button {
+                PraxisButton(text.sayHi, icon: "hand.wave", role: .secondary, size: .mini,
+                             help: text.sayHiHint) {
                     // Out of room in the island just now, it says hello here instead.
                     if !NotchService.shared.greetMascot() { play(.visit) }
-                } label: {
-                    Label(text.sayHi, systemImage: "hand.wave")
                 }
-                .controlSize(.small)
                 .disabled(!canGreet)
-                .help(text.sayHiHint)
             }
             FlowLayoutLite(spacing: 6) {
                 ForEach(NotchMascotMoment.allCases) { moment in

@@ -43,7 +43,7 @@ struct WindowLayoutSettings: View {
         Form {
             if AppFeature.windowLayout.isAvailable {
                 Section {
-                    Toggle(text.showInPanel, isOn: $showInPanel)
+                    PraxisSettingsToggle(label: text.showInPanel, isOn: $showInPanel)
                     Text(text.caption)
                         .font(.caption)
                         .foregroundStyle(.secondary)
@@ -68,8 +68,8 @@ struct WindowLayoutSettings: View {
 
             if AppFeature.windowLayout.isAvailable || AppFeature.windowMaximizer.isAvailable {
                 Section {
-                    Toggle(WindowStageManagerStrings.localized(l10n.language).title,
-                           isOn: $reserveStageManagerSpace)
+                    PraxisSettingsToggle(label: WindowStageManagerStrings.localized(l10n.language).title,
+                                         isOn: $reserveStageManagerSpace)
                     Text(WindowStageManagerStrings.localized(l10n.language).caption)
                         .font(.caption)
                         .foregroundStyle(.secondary)
@@ -78,7 +78,7 @@ struct WindowLayoutSettings: View {
 
             if AppFeature.windowLayout.isAvailable {
                 Section(text.gestureSection) {
-                    Toggle(text.edgeSnapEnable, isOn: $edgeSnapEnabled)
+                    PraxisSettingsToggle(label: text.edgeSnapEnable, isOn: $edgeSnapEnabled)
                         .onChange(of: edgeSnapEnabled) { _, _ in
                             WindowLayoutService.shared.syncWithPreferences()
                         }
@@ -94,8 +94,8 @@ struct WindowLayoutSettings: View {
                         .onChange(of: edgeSnapDisabledZones) { _, _ in
                             WindowLayoutService.shared.syncWithPreferences()
                         }
-                    Toggle(WindowEdgeSnapRestoreStrings.localized(l10n.language).title,
-                           isOn: $edgeSnapRestoreOnDrag)
+                    PraxisSettingsToggle(label: WindowEdgeSnapRestoreStrings.localized(l10n.language).title,
+                                         isOn: $edgeSnapRestoreOnDrag)
                         .disabled(!edgeSnapEnabled)
                     Text(WindowEdgeSnapRestoreStrings.localized(l10n.language).caption)
                         .font(.caption)
@@ -109,12 +109,11 @@ struct WindowLayoutSettings: View {
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         }
-                        Button(text.edgeSnapOpenSystemSettings) {
+                        PraxisButton(text.edgeSnapOpenSystemSettings, role: .ghost, size: .small) {
                             NSWorkspace.shared.open(WindowEdgeSnapSupport.desktopAndDockSettingsURL)
                         }
-                        .controlSize(.small)
                     }
-                    Toggle(text.gestureEnable, isOn: $gestureEnabled)
+                    PraxisSettingsToggle(label: text.gestureEnable, isOn: $gestureEnabled)
                         .onChange(of: gestureEnabled) { _, _ in
                             WindowLayoutService.shared.syncWithPreferences()
                         }
@@ -133,7 +132,7 @@ struct WindowLayoutSettings: View {
                         Text(text.gestureResizeHint)
                             .font(.caption)
                             .foregroundStyle(.secondary)
-                        Toggle(text.gestureRaiseWindow, isOn: $gestureRaiseWindow)
+                        PraxisSettingsToggle(label: text.gestureRaiseWindow, isOn: $gestureRaiseWindow)
                     }
                 }
 
@@ -150,7 +149,7 @@ struct WindowLayoutSettings: View {
                 }
 
                 Section(text.shortcuts) {
-                    Toggle(text.shortcuts, isOn: $shortcutsEnabled)
+                    PraxisSettingsToggle(label: text.shortcuts, isOn: $shortcutsEnabled)
                         .onChange(of: shortcutsEnabled) { _, _ in
                             WindowLayoutService.shared.syncWithPreferences()
                         }
@@ -162,12 +161,12 @@ struct WindowLayoutSettings: View {
                             .font(.caption)
                             .foregroundStyle(.orange)
                     }
-                    Toggle(WindowDirectionalStrings.localized(l10n.language).title,
-                           isOn: $directionalEnabled)
+                    PraxisSettingsToggle(
+                        label: WindowDirectionalStrings.localized(l10n.language).title,
+                        note: WindowDirectionalStrings.localized(l10n.language).caption,
+                        isOn: $directionalEnabled
+                    )
                         .onChange(of: directionalEnabled) { _, _ in service.syncWithPreferences() }
-                    Text(WindowDirectionalStrings.localized(l10n.language).caption)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
                     if directionalEnabled {
                         ShortcutRecorderButton(shortcut: directionalKeyShortcut,
                                                isEnabled: permissions.accessibility,
@@ -195,8 +194,8 @@ struct WindowLayoutSettings: View {
                 // The pointer moves without Accessibility, so this sits outside
                 // the window shortcuts toggle and works before that grant.
                 Section {
-                    Toggle(PointerDisplayStrings.localized(l10n.language).title,
-                           isOn: $pointerDisplayEnabled)
+                    PraxisSettingsToggle(label: PointerDisplayStrings.localized(l10n.language).title,
+                                         isOn: $pointerDisplayEnabled)
                         .onChange(of: pointerDisplayEnabled) { _, _ in
                             // Also syncs the pointer key, and starts or stops
                             // watching app switches for Ignore apps.
@@ -220,7 +219,7 @@ struct WindowLayoutSettings: View {
                 }
 
                 Section {
-                    Toggle(l10n.s.dockClickCycleWindows, isOn: $dockClickCycleWindows)
+                    PraxisSettingsToggle(label: l10n.s.dockClickCycleWindows, isOn: $dockClickCycleWindows)
                         .onChange(of: dockClickCycleWindows) { _, _ in
                             DockClickService.shared.syncWithPreferences()
                         }
@@ -258,7 +257,7 @@ struct WindowLayoutSettings: View {
 
     private var windowMaximizerSection: some View {
         Section {
-            Toggle(l10n.s.windowMaximizeName, isOn: $maximizeEnabled)
+            PraxisSettingsToggle(label: l10n.s.windowMaximizeName, isOn: $maximizeEnabled)
                 .onChange(of: maximizeEnabled) { _, _ in
                     WindowMaximizer.shared.syncWithPreferences()
                 }
@@ -373,7 +372,7 @@ struct WindowLayoutSettings: View {
             ForEach(Self.halfActions) { action in
                 actionRow(action)
             }
-            Toggle(text.sideRepeatCycle, isOn: $sideRepeatCyclesThirds)
+            PraxisSettingsToggle(label: text.sideRepeatCycle, isOn: $sideRepeatCyclesThirds)
             Text(text.sideRepeatCycleCaption)
                 .font(.caption)
                 .foregroundStyle(.secondary)
@@ -467,10 +466,8 @@ private struct WindowLayoutActionRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 8) {
-                Button {
+                PraxisButton(title, icon: symbol, role: .secondary, size: .mini) {
                     WindowLayoutService.shared.apply(action)
-                } label: {
-                    Label(title, systemImage: symbol)
                 }
                 .disabled(!applyEnabled)
                 Spacer()
@@ -505,7 +502,7 @@ private struct WindowLayoutActionRow: View {
                 .disabled(!shortcutEnabled || shortcut == nil)
                 .help(l10n.s.shortcutClear)
                 .accessibilityLabel(l10n.s.shortcutClear)
-                Button(l10n.s.shortcutReset) {
+                PraxisButton(l10n.s.shortcutReset, icon: "arrow.counterclockwise", role: .ghost, size: .mini) {
                     rawValue = action.defaultShortcut?.storageValue
                         ?? WindowLayoutAction.clearedShortcutStorageValue
                     errorText = nil

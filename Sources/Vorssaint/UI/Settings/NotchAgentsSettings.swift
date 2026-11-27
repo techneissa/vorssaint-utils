@@ -205,7 +205,9 @@ struct NotchAgentsSettingsControls: View {
                 Image(systemName: "info.circle.fill").foregroundStyle(.secondary)
                 explained(failure) { Text(text.claudeLimitsNoApp) }
                 Spacer(minLength: 8)
-                Button(text.getClaude) { NSWorkspace.shared.open(AgentClaudeAppUsage.downloadURL) }
+                PraxisButton(text.getClaude, role: .secondary, size: .mini) {
+                    NSWorkspace.shared.open(AgentClaudeAppUsage.downloadURL)
+                }
             } else {
                 Image(systemName: "exclamationmark.circle.fill").foregroundStyle(.orange)
                 explained(failure) {
@@ -214,7 +216,7 @@ struct NotchAgentsSettingsControls: View {
                 }
                 Spacer(minLength: 8)
                 if let claudeApp {
-                    Button(text.openClaude) {
+                    PraxisButton(text.openClaude, role: .secondary, size: .mini) {
                         NSWorkspace.shared.openApplication(at: claudeApp, configuration: NSWorkspace.OpenConfiguration())
                     }
                 }

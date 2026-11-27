@@ -41,11 +41,10 @@ struct ScreenRecordingCaptureSettings: View {
     var body: some View {
         Group {
             Section {
-                Button {
+                PraxisButton(service.isRecording ? strings.stopButton : strings.startButton,
+                             icon: service.isRecording ? "stop.circle" : "record.circle",
+                             role: service.isRecording ? .destructive : .primary) {
                     ScreenRecorderService.shared.toggle()
-                } label: {
-                    Label(service.isRecording ? strings.stopButton : strings.startButton,
-                          systemImage: service.isRecording ? "stop.circle" : "record.circle")
                 }
                 Text(service.isRecording
                      ? RecorderSupport.elapsedLabel(seconds: service.elapsedSeconds)
@@ -76,13 +75,13 @@ struct ScreenRecordingCaptureSettings: View {
                 }
                 .pickerStyle(.segmented)
                 VStack(alignment: .leading, spacing: 4) {
-                    Toggle(strings.systemAudioToggle, isOn: $systemAudio)
+                    PraxisSettingsToggle(label: strings.systemAudioToggle, isOn: $systemAudio)
                     Text(strings.systemAudioCaption)
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
                 VStack(alignment: .leading, spacing: 4) {
-                    Toggle(strings.microphoneToggle, isOn: $microphone)
+                    PraxisSettingsToggle(label: strings.microphoneToggle, isOn: $microphone)
                         .onChange(of: microphone) { _, enabled in
                             if enabled, permissions.microphone == .undetermined {
                                 permissions.requestMicrophone()
@@ -96,17 +95,16 @@ struct ScreenRecordingCaptureSettings: View {
                     }
                 }
                 VStack(alignment: .leading, spacing: 4) {
-                    Toggle(strings.openEditorToggle, isOn: $opensEditor)
+                    PraxisSettingsToggle(label: strings.openEditorToggle, isOn: $opensEditor)
                     Text(strings.openEditorCaption)
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
-                VStack(alignment: .leading, spacing: 4) {
-                    Toggle(strings.automaticZoomToggle, isOn: $automaticZoom)
-                    Text(strings.automaticZoomCaption)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
+                PraxisSettingsToggle(
+                    label: strings.automaticZoomToggle,
+                    note: strings.automaticZoomCaption,
+                    isOn: $automaticZoom
+                )
             }
 
             Section {
@@ -148,16 +146,14 @@ struct ScreenRecordingCaptureSettings: View {
             }
 
             Section {
-                Toggle(screenshotStrings.shareEnabledToggle, isOn: $sharingEnabled)
+                PraxisSettingsToggle(label: screenshotStrings.shareEnabledToggle, isOn: $sharingEnabled)
                 if sharingEnabled {
                     Text(shareStrings.caption)
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
-                Button {
+                PraxisButton(screenshotStrings.sharePrivacyButton, icon: "hand.raised", role: .secondary) {
                     showingSharePrivacy = true
-                } label: {
-                    Label(screenshotStrings.sharePrivacyButton, systemImage: "hand.raised")
                 }
                 if !sharing.records.isEmpty {
                     Button {
@@ -206,7 +202,7 @@ struct ScreenRecordingCaptureSettings: View {
                 .buttonStyle(.borderless)
                 .screenshotSafeHelp(l10n.s.shortcutReset)
             }
-            Button(strings.folderChoose) {
+            PraxisButton(strings.folderChoose, icon: "folder", role: .secondary, size: .mini) {
                 chooseFolder()
             }
         }

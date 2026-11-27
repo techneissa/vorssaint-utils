@@ -21,14 +21,9 @@ struct DisplayBrightnessShortcutControls: View {
                         .toggleStyle(.switch)
                 }
             } else {
-                Toggle(isOn: $enabled) {
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text(strings.displayBrightnessShortcuts)
-                        Text(strings.displayBrightnessShortcutCaption)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                }
+                PraxisSettingsToggle(label: strings.displayBrightnessShortcuts,
+                                     note: strings.displayBrightnessShortcutCaption,
+                                     isOn: $enabled)
             }
         }
         .onChange(of: enabled) { _, _ in brightness.syncWithPreferences() }

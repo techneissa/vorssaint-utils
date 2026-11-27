@@ -18,13 +18,14 @@ struct AutoQuitSettings: View {
     var body: some View {
         Form {
             Section {
-                Toggle(l10n.s.autoQuitEnable, isOn: $enabled)
+                PraxisSettingsToggle(
+                    label: l10n.s.autoQuitEnable,
+                    note: l10n.s.autoQuitEnableCaption,
+                    isOn: $enabled
+                )
                     .onChange(of: enabled) { _, _ in
                         AutoQuitService.shared.syncWithPreferences()
                     }
-                Text(l10n.s.autoQuitEnableCaption)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
                 if enabled, service.isRunning {
                     Label(l10n.s.autoQuitActiveNow, systemImage: "checkmark.circle.fill")
                         .font(.caption)
@@ -76,10 +77,8 @@ struct AutoQuitSettings: View {
                     .disabled(!enabled)
                 }
 
-                Button {
+                PraxisButton(l10n.s.autoQuitAddApp, icon: "plus", role: .secondary, size: .mini) {
                     showingAppPicker = true
-                } label: {
-                    Label(l10n.s.autoQuitAddApp, systemImage: "plus")
                 }
                 .disabled(!enabled)
 
@@ -107,10 +106,8 @@ struct AutoQuitSettings: View {
                 }
                 .disabled(!enabled)
 
-                Button {
+                PraxisButton(dockAppsText.addButton, icon: "plus", role: .secondary, size: .mini) {
                     showingDockAppPicker = true
-                } label: {
-                    Label(dockAppsText.addButton, systemImage: "plus")
                 }
                 .disabled(!enabled)
 

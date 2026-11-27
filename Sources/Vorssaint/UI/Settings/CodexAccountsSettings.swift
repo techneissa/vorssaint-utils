@@ -43,7 +43,7 @@ struct CodexAccountsSettings: View {
                 }
             }
             HStack {
-                Button(text.find) {
+                PraxisButton(text.find, role: .secondary, size: .mini) {
                     var updated = profiles
                     for profile in CodexAccountProfile.discover(defaultName: text.defaultName) where !updated.contains(where: {
                         $0.canonicalDirectory == profile.canonicalDirectory
@@ -51,10 +51,10 @@ struct CodexAccountsSettings: View {
                     save(Array(updated.prefix(CodexAccountProfile.maximum)))
                 }
                 .disabled(profiles.count >= CodexAccountProfile.maximum)
-                Button(text.add) { addFolder() }
+                PraxisButton(text.add, role: .secondary, size: .mini) { addFolder() }
                     .disabled(profiles.count >= CodexAccountProfile.maximum)
                 if !profiles.isEmpty {
-                    Button(text.check) { service.refresh(force: true) }
+                    PraxisButton(text.check, role: .secondary, size: .mini) { service.refresh(force: true) }
                         .disabled(!service.isEnabled || service.states.allSatisfy(\.checking))
                 }
             }

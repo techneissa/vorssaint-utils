@@ -33,21 +33,23 @@ struct CutPasteSettings: View {
         Form {
             if AppFeature.finderCutPaste.isAvailable {
                 Section {
-                    Toggle(l10n.s.cutPasteEnable, isOn: $enabled)
+                    PraxisSettingsToggle(
+                        label: l10n.s.cutPasteEnable,
+                        note: l10n.s.cutPasteEnableCaption,
+                        isOn: $enabled
+                    )
                         .onChange(of: enabled) { _, _ in
                             FinderCutPaste.shared.syncWithPreferences()
                         }
-                    Text(l10n.s.cutPasteEnableCaption)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
                     if enabled {
-                        Toggle(l10n.s.cutPasteShowHUD, isOn: $showHUD)
+                        PraxisSettingsToggle(
+                            label: l10n.s.cutPasteShowHUD,
+                            note: l10n.s.cutPasteShowHUDCaption,
+                            isOn: $showHUD
+                        )
                             .onChange(of: showHUD) { _, _ in
                                 FinderCutPaste.shared.syncWithPreferences()
                             }
-                        Text(l10n.s.cutPasteShowHUDCaption)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
                     }
                     if enabled, service.isRunning {
                         Label(l10n.s.cutPasteActiveNow, systemImage: "checkmark.circle.fill")
@@ -68,7 +70,7 @@ struct CutPasteSettings: View {
 
             if AppFeature.finderRename.isAvailable {
                 Section {
-                    Toggle(renameText.enableLabel, isOn: $renameEnabled)
+                    PraxisSettingsToggle(label: renameText.enableLabel, isOn: $renameEnabled)
                         .onChange(of: renameEnabled) { _, _ in
                             FinderRenameService.shared.syncWithPreferences()
                         }
@@ -95,7 +97,7 @@ struct CutPasteSettings: View {
                         )
                         .frame(width: 108)
                         .disabled(!renameEnabled)
-                        Button(l10n.s.shortcutReset) {
+                        PraxisButton(l10n.s.shortcutReset, icon: "arrow.counterclockwise", role: .ghost, size: .mini) {
                             renameShortcutRaw = GlobalShortcut.finderRenameDefault.storageValue
                             renameError = nil
                             pendingRenameTakeOver = nil

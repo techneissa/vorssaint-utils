@@ -76,12 +76,10 @@ struct KeepAwakeEndTimePicker: View {
                         .foregroundStyle(.secondary)
                 }
                 Spacer()
-                Button(l10n.s.keepAwakeUntilStart) {
+                PraxisButton(l10n.s.keepAwakeUntilStart, role: .primary, size: .small) {
                     isPresented = false
                     onStart()
                 }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.small)
                 .keyboardShortcut(.defaultAction)
             }
         }

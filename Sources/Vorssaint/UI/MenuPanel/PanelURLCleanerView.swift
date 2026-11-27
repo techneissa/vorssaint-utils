@@ -52,7 +52,7 @@ struct PanelURLCleanerView: View {
 
     private var autoCleanToggle: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Toggle(l10n.s.urlCleanerEnable, isOn: $autoClean)
+            TextToggleButton(title: l10n.s.urlCleanerEnable, isOn: $autoClean)
                 .toggleStyle(.checkbox)
                 .font(.system(size: 11.5, weight: .medium))
                 .onChange(of: autoClean) { _, _ in
@@ -93,17 +93,15 @@ struct PanelURLCleanerView: View {
                 .disabled(input.isEmpty)
             }
             HStack(spacing: 7) {
-                Button(l10n.s.urlCleanerPasteButton) {
+                PraxisButton(l10n.s.urlCleanerPasteButton, icon: "doc.on.clipboard", role: .secondary, size: .mini) {
                     paste()
                 }
                 Spacer()
-                Button(l10n.s.urlCleanerCopyButton) {
+                PraxisButton(l10n.s.urlCleanerCopyButton, icon: "doc.on.doc", role: .primary, size: .mini) {
                     copy()
                 }
-                .buttonStyle(.borderedProminent)
                 .disabled(result == nil)
             }
-            .controlSize(.small)
 
             resultView
         }

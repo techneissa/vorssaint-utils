@@ -52,7 +52,7 @@ struct ClaudeAccountSettings: View {
                         .lineLimit(1).truncationMode(.middle).help(selected)
                 }
             }
-            Button(text.chooseFolder) { chooseFolder() }
+            PraxisButton(text.chooseFolder, role: .secondary, size: .mini) { chooseFolder() }
             Text(text.explanation).font(.caption).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             Link(text.signInHelp, destination: URL(string: "https://code.claude.com/docs/en/authentication#log-in-with-multiple-accounts")!)

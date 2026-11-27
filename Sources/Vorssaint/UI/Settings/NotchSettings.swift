@@ -469,8 +469,9 @@ struct NotchSettings: View {
             if permissions.calendarAccess == .fullAccess {
                 Label(l10n.s.permissionGranted, systemImage: "checkmark.circle.fill").foregroundStyle(.green)
             } else {
-                Button(calendar.allow, action: permissions.requestCalendar).disabled(permissions.requestingCalendar)
-                Button(calendar.settings, action: permissions.openCalendarSettings)
+                PraxisButton(calendar.allow, role: .secondary, size: .mini, action: permissions.requestCalendar)
+                    .disabled(permissions.requestingCalendar)
+                PraxisButton(calendar.settings, role: .ghost, size: .mini, action: permissions.openCalendarSettings)
             }
             Divider()
             switchRow("calendar.badge.clock", calendar.countdown, caption: calendar.countdownHint,
@@ -500,8 +501,10 @@ struct NotchSettings: View {
             if permissions.camera == .granted {
                 Label(l10n.s.permissionGranted, systemImage: "checkmark.circle.fill").foregroundStyle(.green)
             } else {
-                Button(l10n.s.permissionRequest, action: permissions.requestCamera)
-                Button(l10n.s.permissionOpenSettings, action: permissions.openCameraSettings)
+                PraxisButton(l10n.s.permissionRequest, icon: "hand.raised", role: .secondary, size: .mini,
+                             action: permissions.requestCamera)
+                PraxisButton(l10n.s.permissionOpenSettings, icon: "gearshape", role: .ghost, size: .mini,
+                             action: permissions.openCameraSettings)
             }
         case .files:
             destination(text.files, symbol: "tray.full", value: $shelfWindow, available: AppFeature.shelf.isAvailable)

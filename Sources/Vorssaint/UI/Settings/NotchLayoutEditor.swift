@@ -240,13 +240,17 @@ struct NotchLayoutEditor: View {
                     }
                 }.pickerStyle(.segmented)
                 HStack {
-                    Button(FeatureStrings.clipboard(l10n.language).moveUp) { reorder(button.id, by: -1) }
-                    Button(FeatureStrings.clipboard(l10n.language).moveDown) { reorder(button.id, by: 1) }
-                }.controlSize(.small)
+                    PraxisButton(FeatureStrings.clipboard(l10n.language).moveUp,
+                                 role: .secondary,
+                                 size: .mini) { reorder(button.id, by: -1) }
+                    PraxisButton(FeatureStrings.clipboard(l10n.language).moveDown,
+                                 role: .secondary,
+                                 size: .mini) { reorder(button.id, by: 1) }
+                }
                 NotchActionChooser(title: "", selected: button.action) { action in
                     if let index = configuration.buttons.firstIndex(where: { $0.id == button.id }) { configuration.buttons[index].actionID = action.id }
                 }
-                Button(editor.removeButton, role: .destructive) {
+                PraxisButton(editor.removeButton, role: .destructive, size: .mini) {
                     editingID = nil
                     configuration.buttons.removeAll { $0.id == button.id }
                 }

@@ -81,6 +81,16 @@ Touch as few lines as possible. Prefer **rewiring to shared helpers** over inven
 
 Upstream screens that already call shared Theme helpers then inherit the skin with less fork churn.
 
+### Views the test build compiles without Praxis
+
+Upstream's tests (`build.sh --test`, `Tests/generate_sources.py`) compile some views on their own,
+without `UI/Praxis/`. A Praxis swap there breaks the test build, so these stay upstream-styled:
+`FanControlSection`, `HomebrewOperationStatusView`, `UpdateHighlightsView`, the Notch camera
+"Start Camera" and header update buttons, Feature Hub "Restart" and the card rows' "Open Features",
+and `SwitcherView.body` (the focus modifier sits on `cardGrid` / `iconRowSwitcher` instead).
+Before swapping a view, grep `build.sh` and `Tests/generate_sources.py` for its file or type name.
+Run tests with `just test`; there is no SwiftPM test target, so `swift test` does nothing here.
+
 ### Forbidden patterns (high conflict)
 
 - Rewriting layout structure in large upstream views beyond the control swap

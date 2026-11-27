@@ -87,7 +87,9 @@ Upstream's tests (`build.sh --test`, `Tests/generate_sources.py`) compile some v
 without `UI/Praxis/`. A Praxis swap there breaks the test build, so these stay upstream-styled:
 `FanControlSection`, `HomebrewOperationStatusView`, `UpdateHighlightsView`, the Notch camera
 "Start Camera" and header update buttons, Feature Hub "Restart" and the card rows' "Open Features",
-and `SwitcherView.body` (the focus modifier sits on `cardGrid` / `iconRowSwitcher` instead).
+`SwitcherView.body` (the focus modifier sits on `cardGrid` / `iconRowSwitcher` instead), and the
+system switch in `SettingsFeatureSwitchRow` and `MonitorToken` (every other Settings switch uses
+`.toggleStyle(.praxisSwitch)`).
 Before swapping a view, grep `build.sh` and `Tests/generate_sources.py` for its file or type name.
 Run tests with `just test`; there is no SwiftPM test target, so `swift test` does nothing here.
 

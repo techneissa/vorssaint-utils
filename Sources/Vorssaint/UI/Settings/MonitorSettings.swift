@@ -71,7 +71,7 @@ struct MonitorSettings: View {
                 .padding(22)
             }
         }
-        .toggleStyle(.switch)
+        .toggleStyle(.praxisSwitch)
         .onAppear {
             interval = Defaults.sanitizedMonitorInterval(interval)
             metricAppearance = Defaults.sanitizedMenuBarMetricAppearance(metricAppearance)

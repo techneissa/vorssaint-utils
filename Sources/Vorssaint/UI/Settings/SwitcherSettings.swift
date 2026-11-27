@@ -90,7 +90,7 @@ struct SwitcherSettings: View {
             .frame(maxWidth: .infinity)
             .padding(22)
         }
-        .toggleStyle(.switch)
+        .toggleStyle(.praxisSwitch)
         .observesSecureInput(isActive: switcherReplacesSystemShortcuts)
         .onReceive(AppSwitcher.shared.$coversSecureInput) { switcherCoversSecureInput = $0 }
     }

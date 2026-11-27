@@ -123,7 +123,7 @@ struct MouseSettings: View {
             .frame(maxWidth: .infinity)
             .padding(22)
         }
-        .toggleStyle(.switch)
+        .toggleStyle(.praxisSwitch)
         .onAppear {
             MiddleClickService.shared.refreshDragGestureConflict()
         }

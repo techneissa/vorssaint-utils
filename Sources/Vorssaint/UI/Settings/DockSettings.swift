@@ -71,7 +71,7 @@ struct DockSettings: View {
             .frame(maxWidth: .infinity)
             .padding(22)
         }
-        .toggleStyle(.switch)
+        .toggleStyle(.praxisSwitch)
     }
 
     private var dockPreviewCard: some View {

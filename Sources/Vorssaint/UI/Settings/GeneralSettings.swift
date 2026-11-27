@@ -66,7 +66,7 @@ struct GeneralSettings: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
-                Button(l10n.s.permissionOpenSettings) {
+                PraxisButton(l10n.s.permissionOpenSettings, icon: "gearshape", role: .ghost, size: .mini) {
                     SMAppService.openSystemSettingsLoginItems()
                 }
             } else if let loginError {
@@ -109,10 +109,10 @@ struct GeneralSettings: View {
                 SettingsRow(symbol: "sparkles", title: appearanceStrings.liquidGlass,
                             caption: text.liquidGlassCaption) { EmptyView() }
                 VStack(alignment: .leading, spacing: 8) {
-                    Toggle(text.liquidGlassOtherWindows, isOn: $appearance.liquidGlassEnabled)
+                    PraxisSettingsToggle(label: text.liquidGlassOtherWindows, isOn: $appearance.liquidGlassEnabled)
                         .accessibilityLabel("\(appearanceStrings.liquidGlass), \(text.liquidGlassOtherWindows)")
-                    Toggle(FeatureStrings.notch(l10n.language).title,
-                           isOn: $appearance.notchLiquidGlassEnabled)
+                    PraxisSettingsToggle(label: FeatureStrings.notch(l10n.language).title,
+                                         isOn: $appearance.notchLiquidGlassEnabled)
                         .accessibilityLabel("\(appearanceStrings.liquidGlass), \(FeatureStrings.notch(l10n.language).title)")
                 }
                 .toggleStyle(TrailingSwitchToggleStyle())
@@ -149,7 +149,7 @@ struct GeneralSettings: View {
         SettingsCard {
             SettingsRow(symbol: "bubble.left.and.text.bubble.right", title: feedbackStrings.sectionTitle,
                         caption: feedbackStrings.sectionCaption) {
-                Button(feedbackStrings.openButton) {
+                PraxisButton(feedbackStrings.openButton, role: .secondary) {
                     appDelegate()?.openFeedbackWindow()
                 }
             }

@@ -223,6 +223,7 @@ struct SettingsView: View {
             activeSearchIndex = nil
             ensureVisiblePage()
         }
+        .vorssaintNoFocusChrome()
     }
 
     /// macOS 27 backs the pinned sidebar search field with a hard top scroll
@@ -635,42 +636,42 @@ struct UpdatesView: View {
 
     var body: some View {
         Section(l10n.s.updatesSection) {
-            Toggle(l10n.s.autoCheckToggle, isOn: $autoCheck)
+            PraxisSettingsToggle(label: l10n.s.autoCheckToggle, isOn: $autoCheck)
                 .onChange(of: autoCheck) { _, value in
                     UpdateService.shared.autoCheckEnabled = value
                 }
 
-            VStack(alignment: .leading, spacing: 4) {
-                Toggle(l10n.s.includeBetaUpdatesToggle, isOn: $includeBetas)
-                    .onChange(of: includeBetas) { _, value in
-                        UpdateService.shared.includeBetaUpdates = value
-                    }
-                SettingsCaptionText(l10n.s.includeBetaUpdatesCaption)
-            }
+            PraxisSettingsToggle(
+                label: l10n.s.includeBetaUpdatesToggle,
+                note: l10n.s.includeBetaUpdatesCaption,
+                isOn: $includeBetas
+            )
+                .onChange(of: includeBetas) { _, value in
+                    UpdateService.shared.includeBetaUpdates = value
+                }
 
             VStack(alignment: .leading, spacing: 4) {
                 let whatsNew = FeatureStrings.whatsNew(l10n.language)
-                Toggle(whatsNew.showPreviewToggle, isOn: $showReleaseNotesFirst)
+                PraxisSettingsToggle(label: whatsNew.showPreviewToggle, isOn: $showReleaseNotesFirst)
                 if showWhatsNewAfter {
                     SettingsCaptionText(whatsNew.showPreviewCaption)
                 }
             }
 
-            Toggle(l10n.s.releaseNotesOnUpdateToggle, isOn: $showWhatsNewAfter)
+            PraxisSettingsToggle(label: l10n.s.releaseNotesOnUpdateToggle, isOn: $showWhatsNewAfter)
 
             statusRow
 
             HStack {
-                Button(l10n.s.checkNowButton) {
+                PraxisButton(l10n.s.checkNowButton, icon: "arrow.clockwise", role: .secondary) {
                     updates.check(manual: true)
                 }
                 .disabled(isBusy)
 
                 if case .available = updates.state {
-                    Button(l10n.s.updateInstallButton) {
+                    PraxisButton(l10n.s.updateInstallButton, icon: "arrow.down.circle", role: .primary) {
                         appDelegate()?.showUpdatePreview()
                     }
-                    .buttonStyle(.borderedProminent)
                 }
             }
 
@@ -779,10 +780,10 @@ struct AboutSettings: View {
                 .multilineTextAlignment(.center)
                 .foregroundStyle(.secondary)
             HStack(spacing: 12) {
-                Button(l10n.s.reviewIntro) {
+                PraxisButton(l10n.s.reviewIntro, icon: "sparkles", role: .secondary) {
                     appDelegate()?.showOnboarding()
                 }
-                Button(l10n.s.reviewHighlights) {
+                PraxisButton(l10n.s.reviewHighlights, icon: "sparkles", role: .secondary) {
                     appDelegate()?.showUpdateHighlights(isReview: true)
                 }
                 Link(l10n.s.viewOnGitHub, destination: AppInfo.repositoryURL)
@@ -1091,7 +1092,10 @@ struct PermissionRow: View {
             }
             if !granted {
                 HStack(spacing: 8) {
-                    Button(l10n.s.permissionRequest) {
+                    PraxisButton(l10n.s.permissionRequest,
+                                 icon: "hand.raised",
+                                 role: .secondary,
+                                 size: .mini) {
                         switch kind {
                         case .accessibility:
                             permissions.requestAccessibility()
@@ -1101,7 +1105,10 @@ struct PermissionRow: View {
                             permissions.requestMicrophone()
                         }
                     }
-                    Button(l10n.s.permissionOpenSettings) {
+                    PraxisButton(l10n.s.permissionOpenSettings,
+                                 icon: "gearshape",
+                                 role: .ghost,
+                                 size: .mini) {
                         switch kind {
                         case .accessibility:
                             permissions.openAccessibilitySettings()
@@ -1112,7 +1119,6 @@ struct PermissionRow: View {
                         }
                     }
                 }
-                .controlSize(.small)
             }
         }
         .onAppear {
@@ -1163,10 +1169,11 @@ struct SecureInputRow: View {
         case .app(let name, _):
             row(caption: String(format: switcher ? l10n.s.secureInputSwitcherHeldFormat
                                                  : l10n.s.secureInputHeldFormat, name)) {
-                Button(String(format: l10n.s.secureInputRevealFormat, name)) {
+                PraxisButton(String(format: l10n.s.secureInputRevealFormat, name),
+                             role: .secondary,
+                             size: .mini) {
                     monitor.revealHolder()
                 }
-                .controlSize(.small)
             }
         case .unattributed:
             row(caption: switcher ? l10n.s.secureInputSwitcherUnattributed

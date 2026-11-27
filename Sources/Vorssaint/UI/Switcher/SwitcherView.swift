@@ -225,6 +225,7 @@ struct SwitcherView: View {
                 }
             }
         }
+        .vorssaintNoFocusChrome()
     }
 
     private var iconRowSwitcher: some View {
@@ -248,6 +249,7 @@ struct SwitcherView: View {
             }
         }
         .padding(SwitcherIconRowLayout.padding)
+        .vorssaintNoFocusChrome()
     }
 
     private var iconRowPanelSize: CGSize {

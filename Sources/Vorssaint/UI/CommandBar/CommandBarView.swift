@@ -203,6 +203,7 @@ struct CommandBarView: View {
         .onChange(of: service.query) { _, query in
             if !query.isEmpty, service.presentation == .droplet { CommandBarDroplet.shared.hurry() }
         }
+        .vorssaintNoFocusChrome()
     }
 
     /// Only the copy on screen asks for the keyboard: a hidden copy taking it
@@ -848,14 +849,12 @@ struct CommandBarView: View {
                     Spacer()
                     // Someone who opened the bar with the mouse has to be able
                     // to finish with the mouse.
-                    Button(l10n.s.uninstallerCancel) { service.stepBack() }
-                        .buttonStyle(.bordered)
-                        .controlSize(.small)
-                    Button(text.confirmButton) {
+                    PraxisButton(l10n.s.uninstallerCancel, role: .ghost, size: .small) {
+                        service.stepBack()
+                    }
+                    PraxisButton(text.confirmButton, role: .primary, size: .small) {
                         service.runSelected()
                     }
-                    .buttonStyle(.borderedProminent)
-                    .controlSize(.small)
                 }
                 .padding(12)
                 .background(
@@ -883,7 +882,9 @@ struct CommandBarView: View {
             VStack(spacing: 12) {
                 Text(l10n.s.uninstallerSelectionUnavailable)
                     .foregroundStyle(.secondary)
-                Button(l10n.s.uninstallerCancel) { service.stepBack() }
+                PraxisButton(l10n.s.uninstallerCancel, role: .ghost, size: .small) {
+                    service.stepBack()
+                }
             }
             .padding(20)
         case .scanning:
@@ -1081,20 +1082,14 @@ struct CommandBarView: View {
                     .foregroundStyle(.secondary)
             }
             Spacer()
-            Button(l10n.s.uninstallerCancel) { service.stepBack() }
-                .buttonStyle(.bordered)
-                .controlSize(.small)
-            Button {
-                service.runSelected()
-            } label: {
-                Label(uninstaller.selectedHomebrewPackage == nil
-                      ? l10n.s.uninstallerRemove : l10n.s.homebrewUninstall,
-                      systemImage: "trash")
-                    .font(.system(size: 11, weight: .semibold))
+            PraxisButton(l10n.s.uninstallerCancel, role: .ghost, size: .small) {
+                service.stepBack()
             }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.small)
-            .tint(.red)
+            PraxisButton(uninstaller.selectedHomebrewPackage == nil
+                         ? l10n.s.uninstallerRemove : l10n.s.homebrewUninstall,
+                         icon: "trash", role: .destructive, size: .small) {
+                service.runSelected()
+            }
             .disabled(!uninstaller.canRemoveSelected
                       || (uninstaller.selectedHomebrewPackage != nil && homebrew.isBusy))
         }
@@ -1115,9 +1110,9 @@ struct CommandBarView: View {
                 UninstallFailureNote(items: failed, compact: true)
                     .padding(.horizontal, 17)
             }
-            Button(l10n.s.uninstallerAnother) { service.runSelected() }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.small)
+            PraxisButton(l10n.s.uninstallerAnother, role: .primary, size: .small) {
+                service.runSelected()
+            }
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 22)
@@ -1166,13 +1161,12 @@ struct CommandBarView: View {
                             .foregroundStyle(.secondary)
                     }
                     Spacer()
-                    Button(l10n.s.uninstallerCancel) { service.stepBack() }
-                        .buttonStyle(.bordered)
-                        .controlSize(.small)
-                    Button(l10n.s.homebrewUninstall) { service.runSelected() }
-                        .buttonStyle(.borderedProminent)
-                        .controlSize(.small)
-                        .tint(.red)
+                    PraxisButton(l10n.s.uninstallerCancel, role: .ghost, size: .small) {
+                        service.stepBack()
+                    }
+                    PraxisButton(l10n.s.homebrewUninstall, role: .destructive, size: .small) {
+                        service.runSelected()
+                    }
                 }
                 .padding(12)
                 .background(

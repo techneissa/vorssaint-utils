@@ -206,9 +206,8 @@ struct WhatsNewDigestView: View {
             Divider()
             HStack {
                 Spacer()
-                Button(l10n.s.supportIntroDoneButton, action: onFinish)
+                PraxisButton(l10n.s.supportIntroDoneButton, role: .primary, size: .regular, action: onFinish)
                     .keyboardShortcut(.defaultAction)
-                    .buttonStyle(.borderedProminent)
             }
             .padding(16)
         }
@@ -299,11 +298,11 @@ private struct WhatsNewFeaturePage: View {
         if let feature = row.feature, !feature.isAvailable {
             installButton(feature)
         } else if let destination = row.destination {
-            Button(FeatureStrings.commandBar(l10n.language).actionOpenSettings) {
+            PraxisButton(FeatureStrings.commandBar(l10n.language).actionOpenSettings,
+                         role: .secondary, size: .small) {
                 SettingsRouter.shared.request(destination, sidebarFeature: row.feature)
                 onOpenSettings()
             }
-            .buttonStyle(.bordered)
         }
     }
 
@@ -312,19 +311,16 @@ private struct WhatsNewFeaturePage: View {
         if let reason = feature.installBlockedReason {
             // .help() never fires on a disabled control, so it sits on a wrapper.
             HStack(spacing: 0) {
-                Button(hub.installButton) {}
-                    .buttonStyle(.bordered)
+                PraxisButton(hub.installButton, role: .secondary, size: .small) {}
                     .disabled(true)
                     .accessibilityLabel("\(hub.installButton) \(title). \(reason)")
             }
             .help(reason)
         } else if row.isNewFeature {
-            Button(hub.installButton) { install(feature) }
-                .buttonStyle(.borderedProminent)
+            PraxisButton(hub.installButton, role: .primary, size: .small) { install(feature) }
                 .accessibilityLabel("\(hub.installButton) \(title)")
         } else {
-            Button(hub.installButton) { install(feature) }
-                .buttonStyle(.bordered)
+            PraxisButton(hub.installButton, role: .secondary, size: .small) { install(feature) }
                 .accessibilityLabel("\(hub.installButton) \(title)")
         }
     }

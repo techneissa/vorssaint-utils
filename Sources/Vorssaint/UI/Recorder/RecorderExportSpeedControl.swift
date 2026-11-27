@@ -42,14 +42,14 @@ struct RecorderExportSpeedControl: View {
 
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 4), spacing: 8) {
                     ForEach(RecorderExportTiming.presets, id: \.self) { speed in
-                        Button {
-                            draftSpeed = speed
-                        } label: {
-                            Text(label(speed))
-                                .fontWeight(abs(draftSpeed - speed) < 0.001 ? .bold : .regular)
-                                .frame(maxWidth: .infinity)
-                        }
-                        .buttonStyle(.bordered)
+                        TextToggleButton(
+                            title: label(speed),
+                            isOn: Binding(get: { abs(draftSpeed - speed) < 0.001 },
+                                          set: { _ in draftSpeed = speed }),
+                            compact: true,
+                            fillsWidth: true,
+                            accent: .accentColor
+                        )
                     }
                 }
 
@@ -87,10 +87,10 @@ struct RecorderExportSpeedControl: View {
 
                 HStack {
                     Spacer()
-                    Button(FeatureStrings.recorder(l10n.language).cancelButton, role: .cancel) {
+                    PraxisButton(FeatureStrings.recorder(l10n.language).cancelButton, role: .ghost, size: .small) {
                         isPresented = false
                     }
-                    Button(FeatureStrings.screenshot(l10n.language).done) {
+                    PraxisButton(FeatureStrings.screenshot(l10n.language).done, role: .primary, size: .small) {
                         var next = model.document
                         next.exportSpeed = (draftSpeed * 100).rounded() / 100
                         model.document = next

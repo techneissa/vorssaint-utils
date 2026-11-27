@@ -48,13 +48,12 @@ struct UpdatePreviewView: View {
             Divider()
 
             HStack(spacing: 12) {
-                Toggle(FeatureStrings.whatsNew(l10n.language).skipPreviewCheckbox, isOn: $skipNextTime)
-                    .toggleStyle(.checkbox)
-                    .fixedSize(horizontal: false, vertical: true)
+                TextToggleButton(title: FeatureStrings.whatsNew(l10n.language).skipPreviewCheckbox,
+                                 isOn: $skipNextTime)
                 Spacer(minLength: 8)
-                Button(l10n.s.uninstallerCancel) { onCancel() }
+                PraxisButton(l10n.s.uninstallerCancel, role: .ghost, size: .regular, action: onCancel)
                     .keyboardShortcut(.cancelAction)
-                Button(l10n.s.updateInstallButton) {
+                PraxisButton(l10n.s.updateInstallButton, role: .primary, size: .regular) {
                     // Saved only on Update: ticking the box and then cancelling
                     // must not turn the next update into a silent install.
                     if skipNextTime {
@@ -63,7 +62,6 @@ struct UpdatePreviewView: View {
                     onUpdate()
                 }
                 .keyboardShortcut(.defaultAction)
-                .buttonStyle(.borderedProminent)
             }
             .padding(16)
         }
@@ -183,10 +181,8 @@ struct UpdateSupportIntroView: View {
 
             HStack {
                 Spacer()
-                Button(l10n.s.supportIntroDoneButton, action: onFinish)
+                PraxisButton(l10n.s.supportIntroDoneButton, role: .secondary, size: .regular, action: onFinish)
                     .keyboardShortcut(.defaultAction)
-                    .buttonStyle(.bordered)
-                    .tint(.secondary)
             }
         }
         .padding(.horizontal, 28)
@@ -234,14 +230,10 @@ private struct UpdateSupportContent: View {
                 .fixedSize(horizontal: false, vertical: true)
 
             VStack(alignment: .leading, spacing: 12) {
-                Button {
+                PraxisButton(l10n.s.supportIntroCoffeeButton, icon: "cup.and.saucer.fill",
+                             role: .primary, size: .regular) {
                     openURL(AppInfo.coffeeURL)
-                } label: {
-                    Label(l10n.s.supportIntroCoffeeButton,
-                          systemImage: "cup.and.saucer.fill")
                 }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
 
                 Button {
                     openURL(AppInfo.repositoryURL)

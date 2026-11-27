@@ -213,11 +213,11 @@ struct FeatureHubSettings: View {
                             features.availableCount, features.installableCount))
                     .font(.headline)
                 Spacer(minLength: 12)
-                Button(hub.installAllButton) {
+                PraxisButton(hub.installAllButton, role: .secondary, size: .mini) {
                     FeatureRuntime.shared.setAllAvailable(true)
                 }
                 .disabled(features.availableCount == features.installableCount)
-                Button(hub.uninstallAllButton) {
+                PraxisButton(hub.uninstallAllButton, role: .ghost, size: .mini) {
                     FeatureRuntime.shared.setAllAvailable(false)
                 }
                 .disabled(features.availableCount == 0)
@@ -243,7 +243,7 @@ struct FeatureHubSettings: View {
                         .font(.callout)
                         .fixedSize(horizontal: false, vertical: true)
                     Spacer(minLength: 12)
-                    Button(l10n.s.menuUndo, action: undoNeverUsedUninstall)
+                    PraxisButton(l10n.s.menuUndo, role: .secondary, size: .mini, action: undoNeverUsedUninstall)
                 }
             }
         } else if neverUsed.count >= Self.neverUsedMinimum {
@@ -255,8 +255,8 @@ struct FeatureHubSettings: View {
                     .fixedSize(horizontal: false, vertical: true)
                 HStack(spacing: 8) {
                     Spacer(minLength: 0)
-                    Button(hub.neverUsedKeep, action: keepNeverUsed)
-                    Button(hub.neverUsedUninstall, action: uninstallNeverUsed)
+                    PraxisButton(hub.neverUsedKeep, role: .ghost, size: .mini, action: keepNeverUsed)
+                    PraxisButton(hub.neverUsedUninstall, role: .secondary, size: .mini, action: uninstallNeverUsed)
                 }
             }
         }
@@ -634,8 +634,7 @@ private struct PresetCard: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
             Spacer(minLength: 0)
-            Button(applyTitle, action: onApply)
-                .controlSize(.small)
+            PraxisButton(applyTitle, role: .secondary, size: .mini, action: onApply)
         }
         .padding(12)
         .frame(maxWidth: .infinity, minHeight: 138, alignment: .topLeading)
@@ -829,28 +828,22 @@ private struct FeatureHubRow: View {
     @ViewBuilder
     private var installAction: some View {
         if installed {
-            Button(hub.uninstallButton) {
+            PraxisButton(hub.uninstallButton, role: .ghost, size: .small) {
                 if installedExtensions.isEmpty { flip(to: false) } else { confirmingExtensions = true }
             }
-            .buttonStyle(.bordered)
-            .controlSize(.small)
             .accessibilityLabel("\(hub.uninstallButton) \(accessibilityTitle)")
         } else if let reason = unsupportedReason {
             // .help() never fires on a disabled control, so the tooltip
             // has to sit on this wrapper. Flattening it loses the only
             // place the reason is shown.
             HStack(spacing: 0) {
-                Button(hub.installButton) { flip(to: true) }
-                    .buttonStyle(.bordered)
-                    .controlSize(.small)
+                PraxisButton(hub.installButton, role: .secondary, size: .small, help: reason) { flip(to: true) }
                     .disabled(true)
                     .accessibilityLabel("\(hub.installButton) \(accessibilityTitle). \(reason)")
             }
             .help(reason)
         } else {
-            Button(hub.installButton) { flip(to: true) }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.small)
+            PraxisButton(hub.installButton, role: .primary, size: .small) { flip(to: true) }
                 .accessibilityLabel("\(hub.installButton) \(accessibilityTitle)")
         }
     }
@@ -880,6 +873,18 @@ struct PermissionsPortalSections: View {
     }
 
     var body: some View {
+        if AppInfo.isDeveloperBuild {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Developer build")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.orange)
+                Text("This is Vorssaint (Developer). Bundle ID com.vorssaint.utils.dev. Grant each permission for this app in System Settings.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(.vertical, 2)
+        }
         ForEach(visiblePermissions, id: \.self) { permission in
             PermissionPortalRow(permission: permission,
                                 hub: hub,
@@ -1007,11 +1012,10 @@ private struct PermissionPortalRow: View {
                 }
                 HStack(spacing: 8) {
                     if status != .granted, hasRequestFlow {
-                        Button(hub.requestButton) { request() }
+                        PraxisButton(hub.requestButton, role: .secondary, size: .mini) { request() }
                     }
-                    Button(hub.openSystemSettings) { openSystemSettings() }
+                    PraxisButton(hub.openSystemSettings, role: .ghost, size: .mini) { openSystemSettings() }
                 }
-                .controlSize(.small)
                 .padding(.top, 2)
             }
         }

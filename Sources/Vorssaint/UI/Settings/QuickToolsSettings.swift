@@ -70,13 +70,14 @@ struct QuickToolsSettings: View {
                         QuickTogglesService.shared.toggleDarkMode()
                     }
                     if brightness.keyboardLightEnabled != nil {
-                        Toggle(isOn: Binding(
-                            get: { brightness.keyboardLightEnabled ?? false },
-                            set: { brightness.setKeyboardLightEnabled($0) }
-                        )) {
-                            Label(FeatureStrings.brightness(l10n.language).keyboardLight,
-                                  systemImage: "keyboard")
-                        }
+                        PraxisSettingsToggle(
+                            label: FeatureStrings.brightness(l10n.language).keyboardLight,
+                            icon: "keyboard",
+                            isOn: Binding(
+                                get: { brightness.keyboardLightEnabled ?? false },
+                                set: { brightness.setKeyboardLightEnabled($0) }
+                            )
+                        )
                         HStack(spacing: 8) {
                             Slider(value: Binding(
                                 get: { Double(brightness.keyboardLightLevel ?? 0) },

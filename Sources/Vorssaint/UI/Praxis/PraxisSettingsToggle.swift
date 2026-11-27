@@ -62,14 +62,13 @@ struct PraxisSettingsToggle: View {
                 Text(label)
                     .font(.system(size: PraxisFont.headline, weight: .semibold))
                     .foregroundStyle(isOn ? onTint : Color.secondary)
-                    .lineLimit(1)
-                    .minimumScaleFactor(hugsContent ? 1 : 0.8)
-                    .fixedSize(horizontal: hugsContent, vertical: false)
+                    .fixedSize(horizontal: hugsContent, vertical: true)
                     .frame(maxWidth: hugsContent ? nil : .infinity, alignment: .leading)
             }
             .padding(.leading, leadingPadding)
             .padding(.trailing, trailingPadding)
-            .frame(height: buttonHeight)
+            .padding(.vertical, compact ? 5 : 8)
+            .frame(minHeight: buttonHeight)
             .frame(maxWidth: hugsContent ? nil : .infinity)
             .background(chipBackground, in: RoundedRectangle(cornerRadius: PraxisRadius.control, style: .continuous))
             .contentShape(RoundedRectangle(cornerRadius: PraxisRadius.control))
@@ -77,6 +76,7 @@ struct PraxisSettingsToggle: View {
         }
         .buttonStyle(.plain)
         .praxisNoFocusRing()
+        .accessibilityAddTraits(isOn ? [.isToggle, .isSelected] : .isToggle)
         .onHover(perform: setHovered)
         .animation(.snappy(duration: 0.15), value: isOn)
     }
@@ -95,18 +95,19 @@ struct PraxisSettingsToggle: View {
                 Text(label)
                     .font(.system(size: PraxisFont.headline, weight: .semibold))
                     .foregroundStyle(isOn ? onTint : Color.secondary)
-                    .lineLimit(1)
-                    .minimumScaleFactor(hugsContent ? 1 : 0.7)
-                    .fixedSize(horizontal: hugsContent, vertical: false)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: hugsContent, vertical: true)
             }
             .padding(.horizontal, leadingPadding)
-            .frame(height: buttonHeight)
+            .padding(.vertical, compact ? 5 : 8)
+            .frame(minHeight: buttonHeight)
             .frame(maxWidth: hugsContent ? nil : .infinity)
             .background(chipBackground, in: RoundedRectangle(cornerRadius: PraxisRadius.control, style: .continuous))
             .overlay { chipBorder }
         }
         .buttonStyle(.plain)
         .praxisNoFocusRing()
+        .accessibilityAddTraits(isOn ? [.isToggle, .isSelected] : .isToggle)
         .onHover(perform: setHovered)
         .animation(.snappy(duration: 0.15), value: isOn)
     }

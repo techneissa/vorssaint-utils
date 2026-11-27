@@ -142,7 +142,8 @@ struct PraxisButton: View {
                         .font(.system(size: size.iconSize, weight: .semibold))
                 }
                 Text(title)
-                    .lineLimit(1)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             .font(size.font)
             .foregroundStyle(foreground)

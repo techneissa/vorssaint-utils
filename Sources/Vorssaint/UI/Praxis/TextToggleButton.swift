@@ -37,6 +37,7 @@ struct TextToggleButton: View {
                 }
                 .buttonStyle(.plain)
                 .praxisNoFocusRing()
+                .accessibilityAddTraits(isOn ? [.isToggle, .isSelected] : .isToggle)
                 .onHover { isHovered = $0 }
             } else {
                 chipLabel
@@ -60,16 +61,16 @@ struct TextToggleButton: View {
             Text(title)
                 .font(.system(size: compact ? 11 : 12, weight: .semibold))
                 .foregroundStyle(labelTint)
-                .lineLimit(1)
-                .minimumScaleFactor(fillsWidth && compact ? 0.55 : 1)
-                .fixedSize(horizontal: !fillsWidth, vertical: false)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: !fillsWidth, vertical: true)
                 .opacity(isEnabled ? 1 : 0.55)
             if fillsWidth {
                 Spacer(minLength: 0)
             }
         }
         .frame(maxWidth: fillsWidth ? .infinity : nil)
-        .frame(height: fillsWidth ? fillHeight : nil)
+        .padding(.vertical, fillsWidth ? 3 : 0)
+        .frame(minHeight: fillsWidth ? fillHeight : nil)
         .padding(.horizontal, fillsWidth ? 6 : (compact ? 8 : 12))
         .padding(.vertical, fillsWidth ? 0 : (compact ? 4 : 6))
         .background(

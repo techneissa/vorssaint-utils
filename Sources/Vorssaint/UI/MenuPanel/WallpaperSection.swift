@@ -102,28 +102,21 @@ struct WallpaperSection: View {
             .labelsHidden()
             .pickerStyle(.menu)
 
-            Toggle(text.applyAllDisplays, isOn: Binding(
+            PraxisSettingsToggle(label: text.applyAllDisplays, compact: true, isOn: Binding(
                 get: { service.applyAllDisplays },
                 set: { service.applyAllDisplays = $0 }
             ))
-            .toggleStyle(.switch)
-            .controlSize(.small)
 
             HStack(spacing: 8) {
-                Button(text.addImage) { service.addImages(inNotch: inNotch) }
-                    .buttonStyle(.bordered)
-                    .controlSize(.small)
+                PraxisButton(text.addImage, role: .secondary, size: .small) { service.addImages(inNotch: inNotch) }
                     .disabled(isRemovingSources)
-                Button(text.addFolder) { service.addFolder(inNotch: inNotch) }
-                    .buttonStyle(.bordered)
-                    .controlSize(.small)
+                PraxisButton(text.addFolder, role: .secondary, size: .small) { service.addFolder(inNotch: inNotch) }
                     .disabled(isRemovingSources)
                 if canManageSources || isRemovingSources {
-                    Button(isRemovingSources ? text.doneRemoving : text.removeAdded) {
+                    PraxisButton(isRemovingSources ? text.doneRemoving : text.removeAdded,
+                                 role: .secondary, size: .small) {
                         isRemovingSources.toggle()
                     }
-                    .buttonStyle(.bordered)
-                    .controlSize(.small)
                 }
                 Spacer(minLength: 0)
             }

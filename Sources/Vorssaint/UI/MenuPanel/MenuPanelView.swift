@@ -143,6 +143,7 @@ struct MenuPanelView: View {
         .onChange(of: focusedSection) { _, section in
             if let section { selectedSection = section }
         }
+        .vorssaintNoFocusChrome()
     }
 
     private var monitorNeeds: SystemMonitorPanelNeeds {
@@ -384,11 +385,13 @@ struct MenuPanelView: View {
                 }
                 .buttonStyle(.plain)
                 .focused($focusedSection, equals: id)
-                .foregroundStyle(isActive ? (notchSize != nil ? Color.white : Color.accentColor) : Color.secondary.opacity(0.86))
+                .praxisNoFocusRing()
+                .foregroundStyle(isActive ? (notchSize != nil ? Color.white : Color.primary) : Color.secondary.opacity(0.86))
                 .background(
                     RoundedRectangle(cornerRadius: 8, style: .continuous)
                         .fill(isActive ? navigationActiveFill : Color.clear)
                 )
+                .praxisHoverTint(cornerRadius: 8, hoverOpacity: isActive ? 0 : 0.10)
                 .help(id.title(l10n.s))
                 // Icon-only tabs: VoiceOver reads the section name, not the
                 // symbol's, and hears which one is showing.
@@ -409,7 +412,7 @@ struct MenuPanelView: View {
 
     private var navigationActiveFill: Color {
         if notchSize != nil { return .black }
-        return colorScheme == .light ? Color.accentColor.opacity(0.13) : Color.accentColor.opacity(0.20)
+        return Color.primary.opacity(colorScheme == .light ? 0.08 : 0.14)
     }
 
     private func metricNavigationHeader(_ kind: MetricDetailKind) -> some View {
@@ -500,6 +503,8 @@ struct MenuPanelView: View {
                 .contentShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
         }
         .buttonStyle(.plain)
+        .praxisNoFocusRing()
+        .praxisHoverTint(cornerRadius: 7, hoverOpacity: 0.10)
         .foregroundStyle(.secondary)
     }
 }
@@ -2013,23 +2018,15 @@ struct QuickControlsSection: View {
     }
 
     private var switcherIconRowOption: some View {
-        HStack(spacing: 8) {
-            let title = String(format: l10n.s.switcherIconRowMode, switcherShortcutDisplayString)
-            Text(title)
-                .font(.system(size: 10.5, weight: .medium))
-                .foregroundStyle(.secondary)
-                .lineLimit(2)
-                .fixedSize(horizontal: false, vertical: true)
-            Spacer(minLength: 8)
-            Toggle(title, isOn: $switcherIconRowMode)
-                .labelsHidden()
-                .toggleStyle(.switch)
-                .controlSize(.mini)
-                .disabled(switcherSimpleMode)
-                .accessibilityHint(l10n.s.switcherIconRowModeCaption)
-                .onChange(of: switcherIconRowMode) { _, _ in
-                    AppSwitcher.shared.syncWithPreferences()
-                }
+        PraxisSettingsToggle(
+            label: String(format: l10n.s.switcherIconRowMode, switcherShortcutDisplayString),
+            compact: true,
+            isOn: $switcherIconRowMode
+        )
+        .disabled(switcherSimpleMode)
+        .accessibilityHint(l10n.s.switcherIconRowModeCaption)
+        .onChange(of: switcherIconRowMode) { _, _ in
+            AppSwitcher.shared.syncWithPreferences()
         }
         .help(l10n.s.switcherIconRowModeCaption)
         .panelSubRowInsets()
@@ -2124,6 +2121,7 @@ struct UtilityActionButton: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .praxisNoFocusRing()
                 .onHover { hovering = $0 }
             }
         }
@@ -2144,17 +2142,14 @@ struct UtilityActionButton: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .praxisNoFocusRing()
     }
 
     @ViewBuilder
     private var accessoryButton: some View {
         if let accessoryTitle, let accessoryAction {
-            Button(action: accessoryAction) {
-                Label(accessoryTitle, systemImage: accessorySystemImage ?? "clock")
-                    .font(.system(size: 9.5, weight: .semibold))
-            }
-            .buttonStyle(.bordered)
-            .controlSize(.mini)
+            PraxisButton(accessoryTitle, icon: accessorySystemImage ?? "clock", role: .secondary, size: .mini,
+                         action: accessoryAction)
         }
     }
 
@@ -2213,14 +2208,9 @@ struct UtilityActionButton: View {
     }
 
     private var permissionButton: some View {
-        Button {
+        PraxisButton(permissionButtonTitle ?? "", icon: "hand.raised.fill", role: .secondary, size: .mini) {
             permissionAction?()
-        } label: {
-            Label(permissionButtonTitle ?? "", systemImage: "hand.raised.fill")
-                .font(.system(size: 10, weight: .semibold))
         }
-        .buttonStyle(.bordered)
-        .controlSize(.mini)
     }
 
     private var iconColor: Color {
@@ -2260,9 +2250,54 @@ struct PanelToggleRow: View {
     var accessoryAction: (() -> Void)? = nil
 
     var body: some View {
-        rowContent
-            .panelRowInsets()
-            .panelRowDescription(showsCaption ? nil : caption)
+        Group {
+            if isEditing {
+                rowContent
+            } else {
+                liveRow
+            }
+        }
+        .panelRowInsets()
+        .panelRowDescription(showsCaption ? nil : caption)
+    }
+
+    private var liveRow: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(alignment: .top, spacing: 6) {
+                PraxisSettingsToggle(
+                    label: title,
+                    note: showsCaption ? caption : nil,
+                    icon: systemImage,
+                    compact: true,
+                    accent: needsAttention ? .orange : nil,
+                    isOn: $isOn
+                )
+                .accessibilityHint(showsCaption ? "" : caption)
+                if let badge {
+                    PanelBetaBadge(text: badge)
+                        .padding(.top, 6)
+                }
+            }
+            if isActive, let activeText {
+                Label(activeText, systemImage: "checkmark.circle.fill")
+                    .font(.system(size: 9.5, weight: .medium))
+                    .foregroundStyle(.green)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.leading, 12)
+            }
+            if needsAttention, let permissionAction {
+                PraxisButton(permissionButtonTitle ?? "", icon: "hand.raised.fill", role: .secondary, size: .mini) {
+                    permissionAction()
+                }
+                .padding(.leading, 12)
+            }
+            if let accessoryTitle, let accessoryAction {
+                PraxisButton(accessoryTitle, icon: "arrow.up.forward.square", role: .secondary, size: .mini) {
+                    accessoryAction()
+                }
+                .padding(.leading, 12)
+            }
+        }
     }
 
     /// Only a problem to fix is spelled out on the row, and every description
@@ -2305,24 +2340,9 @@ struct PanelToggleRow: View {
                         .lineLimit(1)
                 }
                 if needsAttention, let permissionAction {
-                    Button {
+                    PraxisButton(permissionButtonTitle ?? "", icon: "hand.raised.fill", role: .secondary, size: .mini) {
                         permissionAction()
-                    } label: {
-                        Label(permissionButtonTitle ?? "", systemImage: "hand.raised.fill")
-                            .font(.system(size: 9.5, weight: .semibold))
                     }
-                    .buttonStyle(.bordered)
-                    .controlSize(.mini)
-                }
-                if !isEditing, let accessoryTitle, let accessoryAction {
-                    Button {
-                        accessoryAction()
-                    } label: {
-                        Label(accessoryTitle, systemImage: "arrow.up.forward.square")
-                            .font(.system(size: 9.5, weight: .semibold))
-                    }
-                    .buttonStyle(.bordered)
-                    .controlSize(.mini)
                 }
             }
             Spacer(minLength: 0)
@@ -2332,17 +2352,11 @@ struct PanelToggleRow: View {
 
     @ViewBuilder
     private var trailingControl: some View {
-        if isEditing, let visibility {
+        if let visibility {
             if !visibility.wrappedValue {
                 PanelHiddenBadge()
             }
             PanelInlineHideButton(isVisible: visibility)
-        } else {
-            Toggle(title, isOn: $isOn)
-                .labelsHidden()
-                .controlSize(.small)
-                .toggleStyle(.switch)
-                .accessibilityHint(showsCaption ? "" : caption)
         }
     }
 
@@ -2761,10 +2775,10 @@ struct KeepAwakeCard: View {
                         Spacer(minLength: 4)
                         HStack(spacing: 4) {
                             ForEach([15, 30, 60], id: \.self) { minutes in
-                                Button("+" + DurationPicker.shortTitle(for: minutes, l10n.s, l10n.language)) {
+                                PraxisButton("+" + DurationPicker.shortTitle(for: minutes, l10n.s, l10n.language),
+                                             role: .secondary, size: .small) {
                                     awake.extend(minutes: minutes)
                                 }
-                                .buttonStyle(KeepAwakeChipStyle())
                                 .fixedSize()
                             }
                         }
@@ -2879,11 +2893,9 @@ struct KeepAwakeCard: View {
                     if keepAwakeMouseJiggle {
                         mouseJiggleIntervalRow
                         if mouseJiggleNeedsAccessibility {
-                            Button(l10n.s.permissionRequest) {
+                            PraxisButton(l10n.s.permissionRequest, icon: "hand.raised", role: .secondary, size: .small) {
                                 grantAccessibility()
                             }
-                            .buttonStyle(.bordered)
-                            .controlSize(.small)
                         }
                     }
                 }
@@ -2970,21 +2982,7 @@ struct KeepAwakeCard: View {
                                      isOn: Binding<Bool>,
                                      errorText: String? = nil) -> some View {
         VStack(alignment: .leading, spacing: 3) {
-            HStack(spacing: 7) {
-                Image(systemName: icon)
-                    .font(.system(size: 11, weight: .medium))
-                    .foregroundStyle(.secondary)
-                    .frame(width: 15)
-                Text(title)
-                    .font(.system(size: 11, weight: .medium))
-                    .lineLimit(2)
-                    .fixedSize(horizontal: false, vertical: true)
-                Spacer(minLength: 8)
-                Toggle(title, isOn: isOn)
-                    .toggleStyle(.switch)
-                    .controlSize(.mini)
-                    .labelsHidden()
-            }
+            PraxisSettingsToggle(label: title, icon: icon, compact: true, isOn: isOn)
             if let errorText {
                 Text(errorText)
                     .font(.system(size: 9.5))
@@ -3176,25 +3174,14 @@ struct KeepAwakeCard: View {
                            isOn: Binding<Bool>,
                            disabled: Bool,
                            captionIsError: Bool = false) -> some View {
-        HStack {
-            VStack(alignment: .leading, spacing: 1) {
-                Text(title)
-                    .font(.system(size: 12))
-                if let caption {
-                    Text(caption)
-                        .font(.system(size: 10))
-                        .foregroundStyle(captionIsError ? Color.red : Color.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            Spacer(minLength: 8)
-            Toggle(title, isOn: isOn)
-                .toggleStyle(.switch)
-                .controlSize(.mini)
-                .labelsHidden()
-                .disabled(disabled)
-        }
+        PraxisSettingsToggle(
+            label: title,
+            note: caption,
+            compact: true,
+            accent: captionIsError ? .red : nil,
+            isOn: isOn
+        )
+        .disabled(disabled)
     }
 
     /// "1 h 05 min" style countdown, shared with the Energy page's status line.

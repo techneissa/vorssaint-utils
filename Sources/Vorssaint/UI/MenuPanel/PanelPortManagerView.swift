@@ -186,12 +186,14 @@ struct PanelPortManagerView: View {
             Spacer(minLength: 4)
             if AppFeature.killProcess.isAvailable {
                 HStack(spacing: 4) {
-                    Button(strings.kill) { confirmTermination(entry, force: false) }
-                        .buttonStyle(.bordered).controlSize(.mini)
+                    PraxisButton(strings.kill, role: .destructive, size: .mini) {
+                        confirmTermination(entry, force: false)
+                    }
                         .disabled(entry.startedAt == nil
                                   || KillProcessService.isProtected(pid: entry.pid, name: entry.processName))
-                    Button { confirmTermination(entry, force: true) } label: { Image(systemName: "bolt.fill") }
-                        .buttonStyle(.bordered).controlSize(.mini)
+                    PraxisButton("", icon: "bolt.fill", role: .destructive, size: .mini, help: strings.forceKill) {
+                        confirmTermination(entry, force: true)
+                    }
                         .accessibilityLabel(strings.forceKill)
                         .disabled(entry.startedAt == nil
                                   || KillProcessService.isProtected(pid: entry.pid, name: entry.processName))

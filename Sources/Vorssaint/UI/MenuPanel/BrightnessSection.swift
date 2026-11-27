@@ -87,7 +87,7 @@ struct BrightnessSection: View {
 
             if optionsExpanded {
                 VStack(alignment: .leading, spacing: 8) {
-                    Toggle(strings.keysToggle, isOn: $brightnessKeysEnabled)
+                    TextToggleButton(title: strings.keysToggle, isOn: $brightnessKeysEnabled)
                         .onChange(of: brightnessKeysEnabled) { _, isOn in
                             if isOn { permissions.requestAccessibility() }
                             service.syncWithPreferences()

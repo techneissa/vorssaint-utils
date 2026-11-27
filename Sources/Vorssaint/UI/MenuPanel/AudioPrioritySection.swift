@@ -85,18 +85,9 @@ struct AudioPriorityDisclosure: View {
                                 systemImage: String,
                                 enabled: Binding<Bool>,
                                 help: String) -> some View {
-        HStack(spacing: 7) {
-            Label(title, systemImage: systemImage)
-                .font(.system(size: 11, weight: .semibold))
-                .foregroundStyle(.secondary)
-            Spacer(minLength: 4)
-            Toggle(help, isOn: enabled)
-                .labelsHidden()
-                .toggleStyle(.switch)
-                .controlSize(.mini)
-                .help(help)
-                .accessibilityLabel(help)
-        }
+        PraxisSettingsToggle(label: title, icon: systemImage, compact: true, isOn: enabled)
+            .help(help)
+            .accessibilityLabel(help)
     }
 
     // MARK: - Input priority

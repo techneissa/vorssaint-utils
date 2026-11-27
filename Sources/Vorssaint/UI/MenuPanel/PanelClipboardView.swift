@@ -80,9 +80,7 @@ struct PanelClipboardView: View {
 
     private var controls: some View {
         VStack(alignment: .leading, spacing: 7) {
-            Toggle(text.enable, isOn: $enabled)
-                .toggleStyle(.checkbox)
-                .font(.system(size: 11.5, weight: .medium))
+            TextToggleButton(title: text.enable, isOn: $enabled, help: text.caption)
                 .onChange(of: enabled) { _, _ in
                     ClipboardHistoryService.shared.syncWithPreferences()
                 }
@@ -246,46 +244,27 @@ struct PanelClipboardView: View {
             }
             entryPreview(entry)
             HStack(spacing: 6) {
-                Button {
+                PraxisButton("", icon: "arrow.up", role: .secondary, size: .mini, help: text.moveUp) {
                     history.move(entry, .up)
-                } label: {
-                    Image(systemName: "arrow.up")
-                        .font(.system(size: 10, weight: .bold))
                 }
-                .buttonStyle(.bordered)
-                .controlSize(.mini)
-                .help(text.moveUp)
                 .disabled(!canReorderEntries || !history.canMove(entry, .up))
-                Button {
+                PraxisButton("", icon: "arrow.down", role: .secondary, size: .mini, help: text.moveDown) {
                     history.move(entry, .down)
-                } label: {
-                    Image(systemName: "arrow.down")
-                        .font(.system(size: 10, weight: .bold))
                 }
-                .buttonStyle(.bordered)
-                .controlSize(.mini)
-                .help(text.moveDown)
                 .disabled(!canReorderEntries || !history.canMove(entry, .down))
-                Button {
+                PraxisButton("", icon: entry.isPinned ? "pin.slash" : "pin", role: .secondary, size: .mini,
+                             help: entry.isPinned ? text.unpin : text.pin) {
                     history.togglePin(entry)
-                } label: {
-                    Image(systemName: entry.isPinned ? "pin.slash" : "pin")
-                        .font(.system(size: 10, weight: .bold))
                 }
-                .buttonStyle(.bordered)
-                .controlSize(.mini)
-                .help(entry.isPinned ? text.unpin : text.pin)
                 if entry.kind == .image, AppFeature.screenshot.isAvailable {
-                    Button { history.editImage(entry) } label: {
-                        Image(systemName: "pencil")
-                            .font(.system(size: 10, weight: .bold))
+                    PraxisButton("", icon: "pencil", role: .secondary, size: .mini, help: text.edit) {
+                        history.editImage(entry)
                     }
-                    .buttonStyle(.bordered)
-                    .controlSize(.mini)
-                    .help(text.edit)
                     .accessibilityLabel(text.edit)
                 }
-                Button {
+                PraxisButton(copiedID == entry.id ? text.copied : text.copy,
+                             icon: copiedID == entry.id ? "checkmark" : "doc.on.doc",
+                             role: .primary, size: .mini) {
                     // A copied recent entry moves to the top, so the second
                     // click of a double click would copy whichever entry took
                     // its place.
@@ -302,22 +281,10 @@ struct PanelClipboardView: View {
                             NSSound.beep()
                         }
                     }
-                } label: {
-                    Label(copiedID == entry.id ? text.copied : text.copy,
-                          systemImage: copiedID == entry.id ? "checkmark" : "doc.on.doc")
-                        .font(.system(size: 10, weight: .semibold))
                 }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.mini)
-                Button {
+                PraxisButton("", icon: "trash", role: .destructive, size: .mini, help: text.delete) {
                     history.remove(entry)
-                } label: {
-                    Image(systemName: "trash")
-                        .font(.system(size: 10, weight: .bold))
                 }
-                .buttonStyle(.bordered)
-                .controlSize(.mini)
-                .help(text.delete)
                 Spacer()
                 Text(entry.copiedAt, style: .time)
                     .font(.system(size: 9.5))

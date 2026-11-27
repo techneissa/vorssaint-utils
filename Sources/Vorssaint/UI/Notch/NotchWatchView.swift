@@ -13,11 +13,11 @@ struct NotchWatchSettingsControls: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Toggle(text.title, isOn: $enabled)
+            PraxisSettingsToggle(label: text.title, isOn: $enabled)
                 .disabled(!AppFeature.notchWatch.isAvailable)
             Text(text.description).font(.caption).foregroundStyle(.secondary)
             if enabled {
-                Toggle(text.sound, isOn: $sound)
+                PraxisSettingsToggle(label: text.sound, isOn: $sound)
                 PermissionRow(kind: .screenRecording)
             }
         }
@@ -318,8 +318,8 @@ private struct NotchWatchSetupView: View {
     @ViewBuilder private var actions: some View {
         if !enabled {
             if AppFeature.notchWatch.isAvailable {
-                Toggle(text.title, isOn: $enabled)
-                    .toggleStyle(.switch)
+                TextToggleButton(title: text.title, isOn: $enabled, compact: false)
+                    .accessibilityAddTraits(enabled ? .isSelected : [])
                     .onChange(of: enabled) { NotchService.shared.syncWithPreferences() }
             }
         } else if !permissions.screenRecording {

@@ -101,14 +101,15 @@ private struct NotchRecordingAudioOptions: View {
     var focusedControl: FocusState<NotchCaptureControl?>.Binding
     var body: some View {
         HStack(spacing: 16) {
-            Toggle(FeatureStrings.recorder(l10n.language).systemAudioTrackLabel, isOn: $options.systemAudio)
+            TextToggleButton(title: FeatureStrings.recorder(l10n.language).systemAudioTrackLabel,
+                             isOn: $options.systemAudio)
                 .focused(focusedControl, equals: .systemAudio)
-            Toggle(FeatureStrings.recorder(l10n.language).microphoneTrackLabel, isOn: $options.microphone)
+                .accessibilityAddTraits(options.systemAudio ? .isSelected : [])
+            TextToggleButton(title: FeatureStrings.recorder(l10n.language).microphoneTrackLabel,
+                             isOn: $options.microphone)
                 .focused(focusedControl, equals: .microphone)
+                .accessibilityAddTraits(options.microphone ? .isSelected : [])
         }
-        .toggleStyle(.switch)
-        .tint(.green)
-        .controlSize(.small)
         .fixedSize()
     }
 }

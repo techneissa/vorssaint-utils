@@ -55,8 +55,8 @@ struct NotchLyricsView: View {
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
                     .notchScrollEdgeFade()
-                    Button { service.importLyrics() } label: { Label(text.importLyrics, systemImage: "doc.badge.plus") }
-                        .buttonStyle(.borderless).font(.caption).foregroundStyle(.secondary)
+                    PraxisButton(text.importLyrics, icon: "doc.badge.plus", role: .ghost, size: .mini,
+                                 action: service.importLyrics)
                 }
             } else if service.state == .loading {
                 // A slow lookup leaves importing within reach while it waits.

@@ -146,8 +146,9 @@ struct NotchMixerView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text(l10n.s.mixerPermissionBody).font(.system(size: 12)).foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
-                Button(l10n.s.permissionOpenSettings) { Permissions.shared.openAudioCaptureSettings() }
-                    .buttonStyle(.bordered).controlSize(.small)
+                PraxisButton(l10n.s.permissionOpenSettings, size: .small, tint: .white) {
+                    Permissions.shared.openAudioCaptureSettings()
+                }
             }
         }
         .padding(.horizontal, 8)

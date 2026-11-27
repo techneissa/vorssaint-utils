@@ -70,11 +70,10 @@ struct NotchClipboardView: View {
                 // says why it is empty and turns the history on from here.
                 VStack(spacing: 10) {
                     NotchEmptyView(symbol: "doc.on.clipboard", message: text.disabled)
-                    Button(text.enable) {
+                    PraxisButton(text.enable, size: .small, tint: .white) {
                         enabled = true
                         history.syncWithPreferences()
                     }
-                    .buttonStyle(.bordered).controlSize(.small)
                 }
                 .frame(maxHeight: .infinity)
             } else if entries.isEmpty {

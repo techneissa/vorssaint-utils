@@ -12,7 +12,7 @@ struct NotchDownloadsSettingsControls: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Toggle(text.downloadsTitle, isOn: $enabled)
+            PraxisSettingsToggle(label: text.downloadsTitle, isOn: $enabled)
                 .disabled(!AppFeature.notchDownloads.isAvailable)
             Text(text.downloadsHint).font(.caption).foregroundStyle(.secondary)
             if downloads.folderUnavailable {
@@ -21,11 +21,12 @@ struct NotchDownloadsSettingsControls: View {
                 Label(name, systemImage: "folder").font(.caption).lineLimit(1).truncationMode(.middle)
             }
             HStack {
-                Button(text.chooseFolder, action: downloads.chooseFolder)
+                PraxisButton(text.chooseFolder, icon: "folder", role: .secondary, size: .small,
+                             action: downloads.chooseFolder)
                 if downloads.folderName != nil || downloads.folderUnavailable {
-                    Button(text.clearFolder, action: downloads.forgetFolder)
+                    PraxisButton(text.clearFolder, role: .secondary, size: .small, action: downloads.forgetFolder)
                 }
-            }.controlSize(.small)
+            }
         }
         .onChange(of: enabled) { NotchService.shared.syncWithPreferences() }
     }
@@ -86,8 +87,8 @@ private struct NotchDownloadsSetupView: View {
         if offersSwitchOnly {
             EmptyView()
         } else if !enabled {
-            Toggle(text.downloadsTitle, isOn: $enabled)
-                .toggleStyle(.switch)
+            TextToggleButton(title: text.downloadsTitle, isOn: $enabled, compact: false)
+                .accessibilityAddTraits(enabled ? .isSelected : [])
                 .onChange(of: enabled) { NotchService.shared.syncWithPreferences() }
         } else {
             chooseActions

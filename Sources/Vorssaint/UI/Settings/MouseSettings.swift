@@ -353,9 +353,9 @@ struct MouseSettings: View {
                                   ... Double(FocusFollowsMouseSupport.delayRange.upperBound),
                               step: 50,
                               readout: "\(focusFollowsMouseDelay) ms")
-                    Toggle(l10n.s.focusFollowsMouseRaise, isOn: $focusFollowsMouseRaise)
+                    PraxisSettingsToggle(label: l10n.s.focusFollowsMouseRaise, isOn: $focusFollowsMouseRaise)
                     if !focusFollowsMouseRaise {
-                        Toggle(l10n.s.focusFollowsMouseWaitForStop, isOn: $focusFollowsMouseWaitForStop)
+                        PraxisSettingsToggle(label: l10n.s.focusFollowsMouseWaitForStop, isOn: $focusFollowsMouseWaitForStop)
                     }
                     MouseExceptionsList(scope: .focusFollowsMouse)
                 }

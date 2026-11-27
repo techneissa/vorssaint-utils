@@ -28,7 +28,7 @@ struct TextSnippetsSettings: View {
     var body: some View {
         Form {
             Section {
-                Toggle(text.enable, isOn: $enabled)
+                PraxisSettingsToggle(label: text.enable, isOn: $enabled)
                     .onChange(of: enabled) { _, _ in
                         TextSnippetService.shared.syncWithPreferences()
                     }
@@ -39,7 +39,7 @@ struct TextSnippetsSettings: View {
                     PermissionRow(kind: .accessibility)
                 }
                 if enabled {
-                    Toggle(text.soundToggle, isOn: $soundEnabled)
+                    PraxisSettingsToggle(label: text.soundToggle, isOn: $soundEnabled)
                         .onChange(of: soundEnabled) { _, _ in
                             TextSnippetService.shared.syncExpansionSound()
                         }
@@ -71,7 +71,7 @@ struct TextSnippetsSettings: View {
             }
 
             Section {
-                Toggle(text.libraryToggle, isOn: $libraryEnabled)
+                PraxisSettingsToggle(label: text.libraryToggle, isOn: $libraryEnabled)
                     .onChange(of: libraryEnabled) { _, _ in
                         SnippetLibraryService.shared.syncWithPreferences()
                     }
@@ -115,10 +115,8 @@ struct TextSnippetsSettings: View {
                                toggle: { setEnabled($0, id: snippet.id) },
                                edit: { editing = snippet })
                 }
-                Button {
+                PraxisButton(text.addButton, icon: "plus", role: .secondary) {
                     creating = true
-                } label: {
-                    Label(text.addButton, systemImage: "plus")
                 }
             } footer: {
                 VStack(alignment: .leading, spacing: 2) {
@@ -318,7 +316,7 @@ private struct SnippetEditor: View {
                     Text(text.expansionDelimiter).tag(TextSnippet.Expansion.afterDelimiter)
                     Text(text.expansionImmediate).tag(TextSnippet.Expansion.immediate)
                 }
-                Toggle(text.ignoreCaseLabel, isOn: $snippet.ignoresCase)
+                PraxisSettingsToggle(label: text.ignoreCaseLabel, isOn: $snippet.ignoresCase)
                 HStack(spacing: 6) {
                     TextField(text.folderLabel, text: $snippet.folder, prompt: Text(text.folderPlaceholder))
                     if !folderSuggestions.isEmpty {
@@ -333,7 +331,7 @@ private struct SnippetEditor: View {
                         .fixedSize()
                     }
                 }
-                Toggle(text.showInLibraryLabel, isOn: $snippet.showsInLibrary)
+                PraxisSettingsToggle(label: text.showInLibraryLabel, isOn: $snippet.showsInLibrary)
                 VStack(alignment: .leading, spacing: 4) {
                     HStack {
                         Text(text.replacementLabel)
@@ -389,16 +387,14 @@ private struct SnippetEditor: View {
             }
             HStack {
                 if let delete {
-                    Button(role: .destructive) {
+                    PraxisButton(text.deleteButton, icon: "trash", role: .destructive) {
                         delete()
                         dismiss()
-                    } label: {
-                        Text(text.deleteButton)
                     }
                 }
                 Spacer()
-                Button(l10n.s.uninstallerCancel) { dismiss() }
-                Button(text.saveButton) {
+                PraxisButton(l10n.s.uninstallerCancel, role: .ghost) { dismiss() }
+                PraxisButton(text.saveButton, role: .primary) {
                     var saved = snippet
                     saved.trigger = sanitizedTrigger
                     saved.name = snippet.name.trimmingCharacters(in: .whitespaces)
@@ -406,7 +402,6 @@ private struct SnippetEditor: View {
                     save(saved)
                     dismiss()
                 }
-                .buttonStyle(.borderedProminent)
                 .disabled(triggerTooShort || duplicateTrigger || snippet.replacement.isEmpty)
             }
         }
